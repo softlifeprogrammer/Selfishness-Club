@@ -1,8 +1,9 @@
 require('dotenv').config();
-const express = require('express');
-const mongoose = require('mongoose');
-const cors = require('cors');
-const path = require('path');
+const express   = require('express');
+const mongoose  = require('mongoose');
+const cors      = require('cors');
+const path      = require('path');
+const rateLimit = require('express-rate-limit');
 
 const authRoutes          = require('./routes/authRoutes');
 const passwordResetRoutes = require('./routes/passwordResetRoutes');
@@ -27,6 +28,40 @@ app.use(cors({
 
 app.use(express.json({ limit: '50kb' }));
 
+/* ── Rate limiters ─────────────────────────────────────────────────────────
+ *
+ *  Tier 1 — Global:   200 req / 15 min  (catches scrapers / bad bots)
+ *  Tier 2 — Auth:      10 req / 15 min  (login, register, password reset)
+ *  Tier 3 — Contact:    5 req / hour    (email-sending endpoint)
+ *
+ * ───────────────────────────────────────────────────────────────────────── */
+const globalLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 200,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { message: 'Too many requests, please try again later.' },
+});
+
+const authLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { message: 'Too many attempts, please try again in 15 minutes.' },
+});
+
+const contactLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000,
+    max: 5,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { message: 'Message limit reached. Please wait an hour before sending another.' },
+});
+
+/* Apply global limiter to every route */
+app.use(globalLimiter);
+
 /* ── Serve uploaded profile photos ── */
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
@@ -36,12 +71,16 @@ mongoose.connect(MONGODB_URI)
     .then(() => console.log('Connected to MongoDB'))
     .catch(err => console.error('Error connecting to MongoDB:', err));
 
-/* ── Routes ── */
+/* ── Routes (stricter limiters applied before sensitive handlers) ── */
+app.use('/auth/signin',          authLimiter);
+app.use('/auth/signup',          authLimiter);
+app.use('/auth/forgot-password', authLimiter);
+app.use('/auth/reset-password',  authLimiter);
 app.use('/auth',     authRoutes);
 app.use('/auth',     passwordResetRoutes);
 app.use('/bookings', bookingRoutes);
 app.use('/progress', progressRoutes);
-app.use('/contact',  contactRoutes);
+app.use('/contact',  contactLimiter, contactRoutes);
 app.use('/payments', paymentRoutes);
 
 /* ── 404 ── */
