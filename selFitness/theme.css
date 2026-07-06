@@ -111,6 +111,27 @@
 [data-theme="dark"] .form-group .form-label { color: var(--text-muted) !important; }
 
 /* ================================================
+   FIXED NAVIGATION
+   ================================================ */
+nav {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+/* Push page content below the fixed nav */
+body {
+    padding-top: 80px;
+}
+
+@media (max-width: 768px) {
+    body { padding-top: 62px; }
+}
+
+/* ================================================
    GRADIENT ENHANCEMENTS
    ================================================ */
 
