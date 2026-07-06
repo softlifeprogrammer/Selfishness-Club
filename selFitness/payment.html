@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment Page</title>
+    <title>Membership Payment - Selfitness Club</title>
     <link rel="stylesheet" href="payment.css">
     <link rel="stylesheet" href="mobile.css">
     <link rel="stylesheet" href="theme.css">
@@ -50,6 +50,7 @@
         </div>
         <div class="right-section">
             <h3>PAYMENT</h3>
+            <div id="pay-status" style="display:none;margin-bottom:16px;padding:12px 16px;border-radius:6px;font-size:14px;"></div>
             <form id="paymentForm">
                 <div class="form-group">
                     <label for="membership-package">Membership Package</label>
@@ -120,11 +121,11 @@
     <script src="https://js.paystack.co/v1/inline.js"></script>
     <script src="payment.js"></script>
     <script>
+        /* ── Auth guard ── */
+        if (!localStorage.getItem('token')) window.location.href = 'login.html';
+
         document.querySelector('.signout-link').addEventListener('click', function(e) {
             e.preventDefault(); localStorage.removeItem('token'); window.location.href = 'login.html';
-        });
-        document.getElementById('profile-picture').addEventListener('change', function() {
-            if (this.files[0]) { const r = new FileReader(); r.onload = e => document.getElementById('profile-preview').src = e.target.result; r.readAsDataURL(this.files[0]); }
         });
     </script>
 

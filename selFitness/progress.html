@@ -155,16 +155,40 @@
     let allEntries = [];
     let weightChartInst, freqChartInst;
 
+    /* ── Auth guard ── */
+    if (!token) window.location.href = 'login.html';
+
     document.querySelector('.signout-link').addEventListener('click', function(e) {
         e.preventDefault(); localStorage.removeItem('token'); window.location.href = 'login.html';
     });
 
-    document.getElementById('profile-picture').addEventListener('change', function() {
-        if (this.files[0]) {
-            const r = new FileReader();
-            r.onload = e => document.getElementById('profile-preview').src = e.target.result;
-            r.readAsDataURL(this.files[0]);
-        }
+    /* ── Sidebar photo: load current photo + wire upload to backend ── */
+    (async function loadSidebarPhoto() {
+        try {
+            const res = await fetch(`${API}/auth/profile`, { headers: { 'Authorization': `Bearer ${token}` } });
+            if (!res.ok) return;
+            const user = await res.json();
+            if (user.profilePicture) document.getElementById('profile-preview').src = `${API}${user.profilePicture}`;
+        } catch (e) { /* silent */ }
+    })();
+
+    document.getElementById('profile-picture').addEventListener('change', async function() {
+        if (!this.files[0]) return;
+        const r = new FileReader();
+        r.onload = e => document.getElementById('profile-preview').src = e.target.result;
+        r.readAsDataURL(this.files[0]);
+
+        const fd = new FormData();
+        fd.append('photo', this.files[0]);
+        try {
+            const res = await fetch(`${API}/auth/profile/photo`, {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${token}` },
+                body: fd
+            });
+            const data = await res.json();
+            if (res.ok) document.getElementById('profile-preview').src = `${API}${data.profilePicture}`;
+        } catch (e) { /* silent */ }
     });
 
     document.getElementById('log-date').valueAsDate = new Date();

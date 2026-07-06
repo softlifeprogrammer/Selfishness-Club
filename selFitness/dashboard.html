@@ -125,22 +125,54 @@
     const API = window.API_URL;
     const token = localStorage.getItem('token');
 
+    /* ── Auth guard ── */
+    if (!token) window.location.href = 'login.html';
+
+    /* ── Format ISO date strings nicely ── */
+    function fmtDate(str) {
+        const d = new Date(str);
+        return isNaN(d) ? str : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
     document.querySelector('.signout-link').addEventListener('click', function(e) {
         e.preventDefault();
         localStorage.removeItem('token');
         window.location.href = 'login.html';
     });
 
-    document.getElementById('profile-picture').addEventListener('change', function() {
-        if (this.files[0]) {
-            const reader = new FileReader();
-            reader.onload = e => document.getElementById('profile-preview').src = e.target.result;
-            reader.readAsDataURL(this.files[0]);
-        }
+    /* ── Sidebar photo: load current photo + wire upload to backend ── */
+    async function loadSidebarPhoto() {
+        try {
+            const res = await fetch(`${API}/auth/profile`, { headers: { 'Authorization': `Bearer ${token}` } });
+            if (!res.ok) return;
+            const user = await res.json();
+            if (user.profilePicture) {
+                document.getElementById('profile-preview').src = `${API}${user.profilePicture}`;
+            }
+        } catch (e) { /* silent */ }
+    }
+    loadSidebarPhoto();
+
+    document.getElementById('profile-picture').addEventListener('change', async function() {
+        if (!this.files[0]) return;
+        const reader = new FileReader();
+        reader.onload = e => document.getElementById('profile-preview').src = e.target.result;
+        reader.readAsDataURL(this.files[0]);
+
+        const fd = new FormData();
+        fd.append('photo', this.files[0]);
+        try {
+            const res = await fetch(`${API}/auth/profile/photo`, {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${token}` },
+                body: fd
+            });
+            const data = await res.json();
+            if (res.ok) document.getElementById('profile-preview').src = `${API}${data.profilePicture}`;
+        } catch (e) { /* silent */ }
     });
 
     async function loadDashboard() {
-        if (!token) return;
         const headers = { 'Authorization': `Bearer ${token}` };
 
         try {
@@ -148,13 +180,18 @@
                 fetch(`${API}/bookings`, { headers }),
                 fetch(`${API}/progress`, { headers })
             ]);
+            if (bRes.status === 401 || pRes.status === 401) {
+                localStorage.removeItem('token');
+                window.location.href = 'login.html';
+                return;
+            }
             const bookings = await bRes.json();
             const progress = await pRes.json();
 
-            const upcoming = bookings.filter(b => b.status === 'upcoming');
+            const upcoming  = bookings.filter(b => b.status === 'upcoming');
             const completed = bookings.filter(b => b.status === 'completed');
-            document.getElementById('stat-bookings').textContent = upcoming.length;
-            document.getElementById('stat-workouts').textContent = progress.length;
+            document.getElementById('stat-bookings').textContent  = upcoming.length;
+            document.getElementById('stat-workouts').textContent  = progress.length;
             document.getElementById('stat-completed').textContent = completed.length;
 
             const bList = document.getElementById('bookings-list');
@@ -165,7 +202,7 @@
                     <div class="booking-card">
                         <div>
                             <strong>${b.name}</strong><br>
-                            <span style="color:#aaa;font-size:13px;">${b.type === 'trainer' ? 'Personal Training' : 'Class'} &mdash; ${b.date} at ${b.time}</span>
+                            <span style="color:#aaa;font-size:13px;">${b.type === 'trainer' ? 'Personal Training' : 'Class'} &mdash; ${fmtDate(b.date)} at ${b.time}</span>
                         </div>
                         <span class="badge">${b.status}</span>
                     </div>`).join('');
@@ -181,7 +218,7 @@
                             <strong>${p.exercise}</strong>
                             <span style="margin-left:10px;">${p.sets ? `${p.sets}×${p.reps} reps` : ''}${p.weight ? ` @ ${p.weight}kg` : ''}${p.duration ? ` ${p.duration}min` : ''}</span>
                         </div>
-                        <span>${p.date}</span>
+                        <span>${fmtDate(p.date)}</span>
                     </div>`).join('');
             }
         } catch (e) {

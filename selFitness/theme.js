@@ -105,5 +105,12 @@
         document.querySelectorAll('img:not([alt])').forEach(function (img) {
             img.setAttribute('alt', '');
         });
+
+        /* ── 9. Nav: swap "Login/Signup" → "My Account" when signed in ── */
+        const loginLink = document.querySelector('.login-signup a');
+        if (loginLink && localStorage.getItem('token')) {
+            loginLink.textContent = 'My Account';
+            loginLink.href = 'account.html';
+        }
     });
 })();

@@ -46,6 +46,7 @@
             <div class="form-group">
                 <label for="password">Password</label>
                 <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                <small style="color:#aaa;display:block;margin-top:5px;">Must be 8+ characters, include an uppercase letter and a number.</small>
             </div>
             <div class="form-group">
                 <label for="firstname">First Name</label>
@@ -96,31 +97,34 @@
 </footer>
 
 <script>
-    const API_URL = window.API_URL;
+    /* Redirect already-logged-in users */
+    if (localStorage.getItem('token')) window.location.href = 'account.html';
 
     document.getElementById('signupForm').addEventListener('submit', async function(e) {
         e.preventDefault();
-        const errorDiv = document.getElementById('signup-error');
+        const errorDiv   = document.getElementById('signup-error');
         const successDiv = document.getElementById('signup-success');
-        errorDiv.style.display = 'none';
+        errorDiv.style.display   = 'none';
         successDiv.style.display = 'none';
 
-        const body = {
-            username: document.getElementById('username').value,
-            email: document.getElementById('email').value,
-            password: document.getElementById('password').value,
-            firstName: document.getElementById('firstname').value,
-            lastName: document.getElementById('lastname').value,
-            mobile: document.getElementById('mobile').value,
-            address: document.getElementById('address').value,
-            occupation: document.getElementById('occupation').value,
-        };
+        const btn = this.querySelector('.btn-signup');
+        btn.textContent = 'Creating account…';
+        btn.disabled = true;
 
         try {
-            const res = await fetch(`${API_URL}/auth/signup`, {
+            const res = await fetch(`${window.API_URL}/auth/signup`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(body)
+                body: JSON.stringify({
+                    username:   document.getElementById('username').value,
+                    email:      document.getElementById('email').value,
+                    password:   document.getElementById('password').value,
+                    firstName:  document.getElementById('firstname').value,
+                    lastName:   document.getElementById('lastname').value,
+                    mobile:     document.getElementById('mobile').value,
+                    address:    document.getElementById('address').value,
+                    occupation: document.getElementById('occupation').value,
+                })
             });
 
             const data = await res.json();
@@ -132,12 +136,15 @@
             }
 
             localStorage.setItem('token', data.token);
-            successDiv.textContent = 'Account created! Redirecting...';
+            successDiv.textContent = 'Account created! Redirecting…';
             successDiv.style.display = 'block';
             setTimeout(() => { window.location.href = 'account.html'; }, 1500);
         } catch (err) {
             errorDiv.textContent = 'Unable to connect to server. Please try again later.';
             errorDiv.style.display = 'block';
+        } finally {
+            btn.textContent = 'Signup';
+            btn.disabled = false;
         }
     });
 </script>

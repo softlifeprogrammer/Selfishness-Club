@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Selfitness Club</title>
+    <title>Sign In - Selfitness Club</title>
     <link rel="stylesheet" href="login.css">
     <link rel="stylesheet" href="mobile.css">
     <link rel="stylesheet" href="theme.css">
@@ -72,21 +72,26 @@
 </footer>
 
 <script>
-    const API_URL = window.API_URL;
+    /* Redirect already-logged-in users */
+    if (localStorage.getItem('token')) window.location.href = 'account.html';
 
     document.getElementById('loginForm').addEventListener('submit', async function(e) {
         e.preventDefault();
         const errorDiv = document.getElementById('login-error');
         errorDiv.style.display = 'none';
 
-        const email = document.getElementById('email').value;
-        const password = document.getElementById('password').value;
+        const btn = this.querySelector('.btn-login');
+        btn.textContent = 'Signing in…';
+        btn.disabled = true;
 
         try {
-            const res = await fetch(`${API_URL}/auth/signin`, {
+            const res = await fetch(`${window.API_URL}/auth/signin`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, password })
+                body: JSON.stringify({
+                    email:    document.getElementById('email').value,
+                    password: document.getElementById('password').value
+                })
             });
 
             const data = await res.json();
@@ -102,6 +107,9 @@
         } catch (err) {
             errorDiv.textContent = 'Unable to connect to server. Please try again later.';
             errorDiv.style.display = 'block';
+        } finally {
+            btn.textContent = 'Login';
+            btn.disabled = false;
         }
     });
 </script>
