@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipes - Selfitness Club</title>
+    <link rel="stylesheet" href="inner.css">
+    <style>
+        .recipe-grid { display: flex; gap: 20px; flex-wrap: wrap; }
+        .recipe-card {
+            flex: 1; min-width: 260px; max-width: 380px; background: #1a1a1a;
+            border: 1px solid #333; border-radius: 10px; overflow: hidden;
+            cursor: pointer; transition: border-color 0.2s;
+        }
+        .recipe-card:hover { border-color: #ffd900; }
+        .recipe-card .recipe-header { background: #222; padding: 16px 18px; }
+        .recipe-card .recipe-emoji { font-size: 2rem; }
+        .recipe-card h4 { color: #ffd900; margin: 8px 0 4px; font-size: 1rem; }
+        .recipe-card .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+        .recipe-card .tag {
+            background: #333; color: #aaa; font-size: 11px;
+            padding: 2px 8px; border-radius: 10px;
+        }
+        .recipe-card .tag.gold { background: rgba(255,217,0,0.15); color: #ffd900; }
+        .recipe-card .recipe-body { padding: 16px 18px; }
+        .recipe-card .meta { display: flex; gap: 16px; margin-bottom: 12px; }
+        .recipe-card .meta span { font-size: 12px; color: #aaa; }
+        .recipe-card .meta strong { color: #fff; }
+        .recipe-card p { font-size: 13px; color: #ccc; line-height: 1.5; margin-bottom: 12px; }
+        .recipe-details { display: none; }
+        .recipe-details.open { display: block; }
+        .recipe-details h5 { color: #ffd900; margin: 12px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .recipe-details ul { list-style: none; }
+        .recipe-details ul li { font-size: 13px; color: #ccc; padding: 3px 0; border-bottom: 1px solid #222; }
+        .recipe-details ul li:before { content: "• "; color: #ffd900; }
+        .recipe-details ol { padding-left: 18px; }
+        .recipe-details ol li { font-size: 13px; color: #ccc; padding: 4px 0; line-height: 1.5; }
+        .toggle-btn { background: none; border: 1px solid #444; color: #aaa; padding: 6px 14px; border-radius: 5px; cursor: pointer; font-size: 12px; }
+        .toggle-btn:hover { border-color: #ffd900; color: #ffd900; }
+        .filter-bar { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+        .filter-btn { padding: 7px 18px; border-radius: 16px; border: 1px solid #444; background: #222; color: #ccc; cursor: pointer; font-size: 13px; }
+        .filter-btn.active, .filter-btn:hover { background: #ffd900; color: #000; border-color: #ffd900; font-weight: bold; }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="logo"><img src="images/logo.jpg" alt="Selfitness Club Logo"></div>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#classes">Classes</a></li>
+        <li><a href="index.html#membership">Membership</a></li>
+        <li><a href="index.html#about">About Us</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="login-signup"><a href="login.html">Login/Signup</a></div>
+</nav>
+
+<section class="inner-section">
+    <div class="left-section">
+        <div class="upload-box">
+            <img src="images/default-profile-image.jpg" alt="Profile Picture" id="profile-preview">
+            <input type="file" id="profile-picture" accept="image/*">
+            <label for="profile-picture">Upload Image</label>
+        </div>
+        <ul class="account-options">
+            <li><a href="account.html">Account settings</a></li>
+            <li><a href="trainers.html">Trainers</a></li>
+            <li><a href="payment.html">Payment</a></li>
+            <li><a href="dashboard.html">My reports</a></li>
+            <li><a href="detox.html">Detox Plans</a></li>
+            <li><a href="diet.html">Diet Plans</a></li>
+            <li><a href="recipes.html" class="active">Recipes</a></li>
+            <li><a href="trainathome.html">Train at home</a></li>
+            <li><a href="#" class="signout-link">Sign out</a></li>
+        </ul>
+    </div>
+    <div class="right-section">
+        <h3>HEALTHY RECIPES</h3>
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterRecipes('all', this)">All</button>
+            <button class="filter-btn" onclick="filterRecipes('high-protein', this)">High Protein</button>
+            <button class="filter-btn" onclick="filterRecipes('low-carb', this)">Low Carb</button>
+            <button class="filter-btn" onclick="filterRecipes('breakfast', this)">Breakfast</button>
+            <button class="filter-btn" onclick="filterRecipes('post-workout', this)">Post-Workout</button>
+        </div>
+        <div class="recipe-grid" id="recipe-grid">
+
+            <div class="recipe-card" data-tags="high-protein post-workout breakfast">
+                <div class="recipe-header">
+                    <div class="recipe-emoji">🥚</div>
+                    <h4>Protein Omelette</h4>
+                    <div class="tags">
+                        <span class="tag gold">High Protein</span>
+                        <span class="tag">Breakfast</span>
+                        <span class="tag">Post-Workout</span>
+                    </div>
+                </div>
+                <div class="recipe-body">
+                    <div class="meta">
+                        <span>⏱ <strong>10 min</strong></span>
+                        <span>🔥 <strong>320 kcal</strong></span>
+                        <span>💪 <strong>28g protein</strong></span>
+                    </div>
+                    <p>A quick, protein-packed omelette loaded with vegetables to fuel your morning or recovery.</p>
+                    <div class="recipe-details" id="r1-details">
+                        <h5>Ingredients</h5>
+                        <ul>
+                            <li>4 large eggs</li>
+                            <li>30g low-fat cheese</li>
+                            <li>½ cup spinach</li>
+                            <li>¼ cup diced tomatoes</li>
+                            <li>¼ cup mushrooms</li>
+                            <li>Salt, pepper, olive oil spray</li>
+                        </ul>
+                        <h5>Instructions</h5>
+                        <ol>
+                            <li>Whisk eggs with salt and pepper in a bowl.</li>
+                            <li>Heat a non-stick pan over medium heat and spray with olive oil.</li>
+                            <li>Sauté mushrooms and spinach for 2 minutes.</li>
+                            <li>Pour in egg mixture and cook until edges set.</li>
+                            <li>Add cheese and tomatoes, fold omelette in half.</li>
+                            <li>Serve immediately.</li>
+                        </ol>
+                    </div>
+                    <button class="toggle-btn" onclick="toggleRecipe('r1')">View Recipe ▼</button>
+                </div>
+            </div>
+
+            <div class="recipe-card" data-tags="high-protein post-workout">
+                <div class="recipe-header">
+                    <div class="recipe-emoji">🍗</div>
+                    <h4>Grilled Lemon Herb Chicken</h4>
+                    <div class="tags">
+                        <span class="tag gold">High Protein</span>
+                        <span class="tag">Low Carb</span>
+                        <span class="tag">Post-Workout</span>
+                    </div>
+                </div>
+                <div class="recipe-body">
+                    <div class="meta">
+                        <span>⏱ <strong>25 min</strong></span>
+                        <span>🔥 <strong>280 kcal</strong></span>
+                        <span>💪 <strong>38g protein</strong></span>
+                    </div>
+                    <p>Juicy grilled chicken with fresh herbs and lemon — simple, clean, and delicious.</p>
+                    <div class="recipe-details" id="r2-details">
+                        <h5>Ingredients</h5>
+                        <ul>
+                            <li>200g boneless chicken breast</li>
+                            <li>Juice of 1 lemon</li>
+                            <li>2 cloves garlic (minced)</li>
+                            <li>1 tsp dried oregano</li>
+                            <li>1 tsp dried thyme</li>
+                            <li>Salt, pepper, 1 tbsp olive oil</li>
+                        </ul>
+                        <h5>Instructions</h5>
+                        <ol>
+                            <li>Combine lemon juice, garlic, herbs, oil, salt and pepper in a bowl.</li>
+                            <li>Coat chicken in marinade and refrigerate for 15 minutes.</li>
+                            <li>Grill on medium-high heat for 6–7 minutes per side.</li>
+                            <li>Rest for 5 minutes before slicing.</li>
+                            <li>Serve with steamed greens or salad.</li>
+                        </ol>
+                    </div>
+                    <button class="toggle-btn" onclick="toggleRecipe('r2')">View Recipe ▼</button>
+                </div>
+            </div>
+
+            <div class="recipe-card" data-tags="low-carb high-protein">
+                <div class="recipe-header">
+                    <div class="recipe-emoji">🐟</div>
+                    <h4>Baked Salmon with Avocado Salsa</h4>
+                    <div class="tags">
+                        <span class="tag gold">Low Carb</span>
+                        <span class="tag">High Protein</span>
+                        <span class="tag">Omega-3</span>
+                    </div>
+                </div>
+                <div class="recipe-body">
+                    <div class="meta">
+                        <span>⏱ <strong>20 min</strong></span>
+                        <span>🔥 <strong>420 kcal</strong></span>
+                        <span>💪 <strong>35g protein</strong></span>
+                    </div>
+                    <p>Heart-healthy salmon loaded with omega-3s, topped with fresh avocado salsa.</p>
+                    <div class="recipe-details" id="r3-details">
+                        <h5>Ingredients</h5>
+                        <ul>
+                            <li>200g salmon fillet</li>
+                            <li>1 ripe avocado (diced)</li>
+                            <li>½ tomato (diced)</li>
+                            <li>Juice of 1 lime</li>
+                            <li>2 tbsp fresh coriander</li>
+                            <li>Salt, pepper, olive oil</li>
+                        </ul>
+                        <h5>Instructions</h5>
+                        <ol>
+                            <li>Preheat oven to 200°C (400°F).</li>
+                            <li>Season salmon with salt, pepper and a drizzle of olive oil.</li>
+                            <li>Bake for 12–15 minutes until flaky.</li>
+                            <li>Mix avocado, tomato, lime juice and coriander for salsa.</li>
+                            <li>Top salmon with salsa and serve immediately.</li>
+                        </ol>
+                    </div>
+                    <button class="toggle-btn" onclick="toggleRecipe('r3')">View Recipe ▼</button>
+                </div>
+            </div>
+
+            <div class="recipe-card" data-tags="post-workout high-protein breakfast">
+                <div class="recipe-header">
+                    <div class="recipe-emoji">🥤</div>
+                    <h4>Banana Peanut Butter Protein Shake</h4>
+                    <div class="tags">
+                        <span class="tag gold">Post-Workout</span>
+                        <span class="tag">Breakfast</span>
+                        <span class="tag">High Protein</span>
+                    </div>
+                </div>
+                <div class="recipe-body">
+                    <div class="meta">
+                        <span>⏱ <strong>5 min</strong></span>
+                        <span>🔥 <strong>380 kcal</strong></span>
+                        <span>💪 <strong>30g protein</strong></span>
+                    </div>
+                    <p>A thick, creamy shake that delivers fast-absorbing protein and carbs right after your workout.</p>
+                    <div class="recipe-details" id="r4-details">
+                        <h5>Ingredients</h5>
+                        <ul>
+                            <li>1 scoop vanilla protein powder</li>
+                            <li>1 large banana</li>
+                            <li>1 tbsp peanut butter</li>
+                            <li>250ml unsweetened almond milk</li>
+                            <li>Handful of ice</li>
+                            <li>1 tsp honey (optional)</li>
+                        </ul>
+                        <h5>Instructions</h5>
+                        <ol>
+                            <li>Add all ingredients to a blender.</li>
+                            <li>Blend on high for 30–45 seconds until smooth.</li>
+                            <li>Pour into a glass and consume within 30 minutes of training.</li>
+                        </ol>
+                    </div>
+                    <button class="toggle-btn" onclick="toggleRecipe('r4')">View Recipe ▼</button>
+                </div>
+            </div>
+
+            <div class="recipe-card" data-tags="low-carb breakfast">
+                <div class="recipe-header">
+                    <div class="recipe-emoji">🥗</div>
+                    <h4>Quinoa Power Bowl</h4>
+                    <div class="tags">
+                        <span class="tag gold">Low Carb</span>
+                        <span class="tag">Vegan</span>
+                        <span class="tag">Meal Prep</span>
+                    </div>
+                </div>
+                <div class="recipe-body">
+                    <div class="meta">
+                        <span>⏱ <strong>20 min</strong></span>
+                        <span>🔥 <strong>360 kcal</strong></span>
+                        <span>💪 <strong>18g protein</strong></span>
+                    </div>
+                    <p>A nutrient-dense bowl with quinoa, roasted veggies, and tahini dressing. Great for meal prep.</p>
+                    <div class="recipe-details" id="r5-details">
+                        <h5>Ingredients</h5>
+                        <ul>
+                            <li>½ cup dry quinoa (cooked)</li>
+                            <li>½ cup chickpeas (roasted)</li>
+                            <li>1 cup mixed roasted vegetables</li>
+                            <li>Handful baby spinach</li>
+                            <li>2 tbsp tahini</li>
+                            <li>Lemon juice, garlic, salt</li>
+                        </ul>
+                        <h5>Instructions</h5>
+                        <ol>
+                            <li>Cook quinoa according to package instructions.</li>
+                            <li>Toss chickpeas and vegetables in olive oil, roast at 200°C for 20 min.</li>
+                            <li>Mix tahini with lemon juice, garlic and water for dressing.</li>
+                            <li>Assemble: quinoa base, spinach, roasted items on top.</li>
+                            <li>Drizzle with tahini dressing and serve.</li>
+                        </ol>
+                    </div>
+                    <button class="toggle-btn" onclick="toggleRecipe('r5')">View Recipe ▼</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-left">
+        <img src="images/logo.jpg" alt="Selfitness Club Logo">
+        <p>Welcome to SelFitness Club.</p>
+    </div>
+    <div class="footer-center">
+        <h3>Quick Links</h3>
+        <ul>
+            <li><a href="index.html#about" style="color:#fff;text-decoration:none;">About Us</a></li>
+            <li><a href="index.html#membership" style="color:#fff;text-decoration:none;">Membership</a></li>
+            <li><a href="index.html#classes" style="color:#fff;text-decoration:none;">Classes</a></li>
+        </ul>
+    </div>
+    <div class="footer-right">
+        <h3>Contact Info</h3>
+        <p>64 New Rd, Madina</p>
+        <p>+233501413493</p>
+    </div>
+    <p class="footer-bottom">2024 Selfitness Club. All rights reserved.</p>
+</footer>
+
+<script>
+    function toggleRecipe(id) {
+        const det = document.getElementById(id + '-details');
+        const btn = det.nextElementSibling;
+        det.classList.toggle('open');
+        btn.textContent = det.classList.contains('open') ? 'Hide Recipe ▲' : 'View Recipe ▼';
+    }
+    function filterRecipes(tag, el) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        el.classList.add('active');
+        document.querySelectorAll('.recipe-card').forEach(card => {
+            card.style.display = (tag === 'all' || card.dataset.tags.includes(tag)) ? 'flex' : 'none';
+            card.style.flexDirection = 'column';
+        });
+    }
+    document.querySelector('.signout-link').addEventListener('click', function(e) {
+        e.preventDefault(); localStorage.removeItem('token'); window.location.href = 'login.html';
+    });
+    document.getElementById('profile-picture').addEventListener('change', function() {
+        if (this.files[0]) { const r = new FileReader(); r.onload = e => document.getElementById('profile-preview').src = e.target.result; r.readAsDataURL(this.files[0]); }
+    });
+</script>
+</body>
+</html>

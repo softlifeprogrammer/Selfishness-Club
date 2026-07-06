@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detox Plans - Selfitness Club</title>
+    <link rel="stylesheet" href="inner.css">
+    <style>
+        .detox-grid { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+        .detox-card {
+            flex: 1; min-width: 220px; background: #1a1a1a;
+            border: 1px solid #333; border-radius: 10px; padding: 24px;
+        }
+        .detox-card .duration {
+            display: inline-block; background: #ffd900; color: #000;
+            padding: 4px 14px; border-radius: 14px; font-size: 12px;
+            font-weight: bold; margin-bottom: 14px;
+        }
+        .detox-card h4 { color: #fff; margin-bottom: 10px; font-size: 1.1rem; }
+        .detox-card p { color: #aaa; font-size: 13px; line-height: 1.6; margin-bottom: 14px; }
+        .detox-card ul { list-style: none; }
+        .detox-card ul li { color: #ccc; font-size: 13px; padding: 3px 0; }
+        .detox-card ul li:before { content: "✓ "; color: #27ae60; }
+        .detox-card .avoid li:before { content: "✗ "; color: #e74c3c; }
+        .sub-title { color: #ffd900; font-size: 13px; margin: 12px 0 6px; }
+        .schedule-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .schedule-table th { background: #222; color: #ffd900; padding: 10px; text-align: left; border: 1px solid #333; }
+        .schedule-table td { padding: 9px 10px; border: 1px solid #222; color: #ccc; vertical-align: top; }
+        .schedule-table tr:nth-child(even) td { background: #1a1a1a; }
+        .tip-box { background: #1a1a1a; border-left: 3px solid #ffd900; padding: 14px 18px; border-radius: 0 6px 6px 0; margin-top: 24px; }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="logo"><img src="images/logo.jpg" alt="Selfitness Club Logo"></div>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#classes">Classes</a></li>
+        <li><a href="index.html#membership">Membership</a></li>
+        <li><a href="index.html#about">About Us</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="login-signup"><a href="login.html">Login/Signup</a></div>
+</nav>
+
+<section class="inner-section">
+    <div class="left-section">
+        <div class="upload-box">
+            <img src="images/default-profile-image.jpg" alt="Profile Picture" id="profile-preview">
+            <input type="file" id="profile-picture" accept="image/*">
+            <label for="profile-picture">Upload Image</label>
+        </div>
+        <ul class="account-options">
+            <li><a href="account.html">Account settings</a></li>
+            <li><a href="trainers.html">Trainers</a></li>
+            <li><a href="payment.html">Payment</a></li>
+            <li><a href="dashboard.html">My reports</a></li>
+            <li><a href="detox.html" class="active">Detox Plans</a></li>
+            <li><a href="diet.html">Diet Plans</a></li>
+            <li><a href="recipes.html">Recipes</a></li>
+            <li><a href="trainathome.html">Train at home</a></li>
+            <li><a href="#" class="signout-link">Sign out</a></li>
+        </ul>
+    </div>
+    <div class="right-section">
+        <h3>DETOX PLANS</h3>
+        <p style="color:#aaa;margin-bottom:24px;">Reset your body, clear out toxins and boost energy with one of our structured detox programmes. Choose the length that works for you.</p>
+
+        <div class="detox-grid">
+            <div class="detox-card">
+                <span class="duration">3 DAYS</span>
+                <h4>Quick Reset</h4>
+                <p>A gentle, short-term cleanse ideal for after weekends of indulgence or before starting a new fitness goal. Reduces bloating and improves digestion quickly.</p>
+                <div class="sub-title">Eat:</div>
+                <ul>
+                    <li>Fresh fruits & vegetables</li>
+                    <li>Green smoothies</li>
+                    <li>Lemon water (morning)</li>
+                    <li>Herbal teas</li>
+                    <li>Brown rice & oats</li>
+                </ul>
+                <div class="sub-title">Avoid:</div>
+                <ul class="avoid">
+                    <li>Alcohol & caffeine</li>
+                    <li>Processed foods</li>
+                    <li>Sugar & dairy</li>
+                    <li>Red meat</li>
+                </ul>
+            </div>
+            <div class="detox-card">
+                <span class="duration">7 DAYS</span>
+                <h4>Deep Cleanse</h4>
+                <p>A week-long programme to flush out toxins, restore gut health, and establish healthy eating habits. Includes structured meals and daily hydration targets.</p>
+                <div class="sub-title">Eat:</div>
+                <ul>
+                    <li>Leafy greens (kale, spinach)</li>
+                    <li>Lean proteins (fish, legumes)</li>
+                    <li>Probiotic foods (yoghurt, kefir)</li>
+                    <li>3 litres water per day</li>
+                    <li>Ginger & turmeric teas</li>
+                </ul>
+                <div class="sub-title">Avoid:</div>
+                <ul class="avoid">
+                    <li>All alcohol</li>
+                    <li>Fried & fast foods</li>
+                    <li>Refined carbohydrates</li>
+                    <li>Artificial sweeteners</li>
+                </ul>
+            </div>
+            <div class="detox-card">
+                <span class="duration">21 DAYS</span>
+                <h4>Full Transformation</h4>
+                <p>A comprehensive programme designed to reset your metabolism, eliminate cravings, and build lasting healthy habits. Best done with trainer supervision.</p>
+                <div class="sub-title">Eat:</div>
+                <ul>
+                    <li>Plant-based whole foods</li>
+                    <li>Seeds, nuts & healthy oils</li>
+                    <li>Fermented foods daily</li>
+                    <li>4+ litres water per day</li>
+                    <li>Anti-inflammatory foods</li>
+                </ul>
+                <div class="sub-title">Avoid:</div>
+                <ul class="avoid">
+                    <li>All alcohol & tobacco</li>
+                    <li>Gluten & dairy</li>
+                    <li>All processed foods</li>
+                    <li>Screen time before bed</li>
+                </ul>
+            </div>
+        </div>
+
+        <h4 style="color:#ffd900;margin-bottom:16px;">7-Day Detox Sample Schedule</h4>
+        <table class="schedule-table">
+            <thead>
+                <tr><th>Day</th><th>Morning</th><th>Midday</th><th>Evening</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Lemon water + green smoothie</td><td>Veggie soup + salad</td><td>Steamed fish + greens</td></tr>
+                <tr><td>2</td><td>Oat porridge + berries</td><td>Brown rice + grilled vegetables</td><td>Lentil stew</td></tr>
+                <tr><td>3</td><td>Ginger tea + fruit bowl</td><td>Quinoa + roasted peppers</td><td>Baked chicken + broccoli</td></tr>
+                <tr><td>4</td><td>Smoothie: spinach, banana, almond milk</td><td>Bean & vegetable wrap</td><td>Grilled salmon + asparagus</td></tr>
+                <tr><td>5</td><td>Turmeric tea + eggs</td><td>Mixed salad + chickpeas</td><td>Tofu stir-fry + brown rice</td></tr>
+                <tr><td>6</td><td>Coconut water + papaya</td><td>Sweet potato + avocado salad</td><td>Herb-baked tilapia + kale</td></tr>
+                <tr><td>7</td><td>Warm lemon water + oats</td><td>Vegetable soup + whole grain</td><td>Light dinner + herbal tea</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tip-box"><p><strong style="color:#ffd900;">Important:</strong> Consult your doctor before starting any detox programme, especially if you have underlying health conditions. Detox is not a substitute for medical treatment. Stop and seek advice if you feel unwell.</p></div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-left">
+        <img src="images/logo.jpg" alt="Selfitness Club Logo">
+        <p>Welcome to SelFitness Club.</p>
+    </div>
+    <div class="footer-center">
+        <h3>Quick Links</h3>
+        <ul>
+            <li><a href="index.html#about" style="color:#fff;text-decoration:none;">About Us</a></li>
+            <li><a href="index.html#membership" style="color:#fff;text-decoration:none;">Membership</a></li>
+            <li><a href="index.html#classes" style="color:#fff;text-decoration:none;">Classes</a></li>
+        </ul>
+    </div>
+    <div class="footer-right">
+        <h3>Contact Info</h3>
+        <p>64 New Rd, Madina</p>
+        <p>+233501413493</p>
+    </div>
+    <p class="footer-bottom">2024 Selfitness Club. All rights reserved.</p>
+</footer>
+
+<script>
+    document.querySelector('.signout-link').addEventListener('click', function(e) {
+        e.preventDefault(); localStorage.removeItem('token'); window.location.href = 'login.html';
+    });
+    document.getElementById('profile-picture').addEventListener('change', function() {
+        if (this.files[0]) { const r = new FileReader(); r.onload = e => document.getElementById('profile-preview').src = e.target.result; r.readAsDataURL(this.files[0]); }
+    });
+</script>
+</body>
+</html>

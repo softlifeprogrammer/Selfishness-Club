@@ -1,0 +1,173 @@
+body, h1, h2, h3, h4, p, ul, li { margin: 0; padding: 0; }
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: rgba(0,0,0,0.85);
+    color: #fff;
+}
+
+nav {
+    position: relative;
+    background-color: black;
+    color: #fff;
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+}
+.logo { margin-right: auto; }
+.logo img { height: 60px; }
+nav ul { list-style-type: none; }
+nav ul li { display: inline; margin-right: 20px; }
+nav ul li a { color: #fff; text-decoration: none; }
+nav ul li a:hover { color: #ffd900e0; background-color: #333; border-radius: 5px; }
+.login-signup { margin-left: auto; }
+.login-signup a {
+    background-color: #ffd900e0;
+    color: #333;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+.login-signup a:hover { background-color: #ffd90082; color: #fff; }
+
+.inner-section {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    margin-top: 30px;
+    min-height: calc(100vh - 220px);
+}
+
+.left-section {
+    width: 22%;
+    background-color: #111;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.upload-box {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.upload-box img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffd900;
+    display: block;
+    margin: 0 auto 10px;
+}
+.upload-box input[type="file"] { display: none; }
+.upload-box label {
+    display: inline-block;
+    cursor: pointer;
+    background-color: #ffd900;
+    color: #000;
+    padding: 6px 14px;
+    border-radius: 5px;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.account-options { list-style: none; margin-top: 10px; }
+.account-options li { margin-bottom: 6px; }
+.account-options li a {
+    display: block;
+    color: #ccc;
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 5px;
+    transition: background 0.2s, color 0.2s;
+}
+.account-options li a:hover,
+.account-options li a.active {
+    background-color: #ffd900;
+    color: #000;
+}
+
+.right-section {
+    width: 74%;
+    background-color: #111;
+    padding: 30px;
+    border-radius: 8px;
+}
+.right-section h3 {
+    color: #ffd900;
+    margin-bottom: 25px;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 12px;
+}
+
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; margin-bottom: 6px; font-size: 14px; color: #ccc; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #222;
+    border: 1px solid #444;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { outline: none; border-color: #ffd900; }
+.form-group select option { background: #222; }
+
+.btn-primary {
+    background-color: #ffd900;
+    color: #000;
+    border: none;
+    padding: 11px 28px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+.btn-primary:hover { background-color: #e6c200; }
+.btn-danger {
+    background-color: #c0392b;
+    color: #fff;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+.btn-danger:hover { background-color: #a93226; }
+
+.msg-error { color: #e74c3c; margin-bottom: 12px; display: none; }
+.msg-success { color: #2ecc71; margin-bottom: 12px; display: none; }
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    background-color: #000;
+    padding: 30px 40px;
+    margin-top: 40px;
+    position: relative;
+}
+.footer-left { width: 35%; }
+.footer-left img { height: 50px; margin-bottom: 10px; }
+.footer-center { width: 20%; }
+.footer-center h3, .footer-right h3 { color: #ffd900; margin-bottom: 10px; }
+.footer-center ul { list-style: none; }
+.footer-center ul li { margin-bottom: 6px; }
+.footer-right { width: 30%; }
+.footer-right p { margin-bottom: 6px; font-size: 14px; color: #ccc; }
+.footer-bottom {
+    width: 100%;
+    text-align: center;
+    color: #666;
+    font-size: 13px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #222;
+}

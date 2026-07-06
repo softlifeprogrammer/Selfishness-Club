@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diet Plans - Selfitness Club</title>
+    <link rel="stylesheet" href="inner.css">
+    <style>
+        .plan-tabs { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+        .plan-tab {
+            padding: 9px 22px; border-radius: 20px; cursor: pointer;
+            background: #222; border: 1px solid #444; color: #ccc;
+            font-size: 14px; transition: all 0.2s;
+        }
+        .plan-tab.active, .plan-tab:hover { background: #ffd900; color: #000; border-color: #ffd900; font-weight: bold; }
+        .plan-content { display: none; }
+        .plan-content.active { display: block; }
+        .meal-grid { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+        .meal-card {
+            flex: 1; min-width: 200px; background: #1a1a1a;
+            border: 1px solid #333; border-radius: 8px; padding: 18px;
+        }
+        .meal-card h4 { color: #ffd900; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .meal-card ul { list-style: none; }
+        .meal-card ul li { color: #ccc; padding: 4px 0; font-size: 14px; border-bottom: 1px solid #222; }
+        .meal-card ul li:before { content: "• "; color: #ffd900; }
+        .macro-bar { display: flex; gap: 12px; margin: 20px 0; flex-wrap: wrap; }
+        .macro { background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 14px 20px; text-align: center; flex: 1; min-width: 100px; }
+        .macro .val { font-size: 1.6rem; color: #ffd900; font-weight: bold; }
+        .macro .lbl { font-size: 12px; color: #aaa; margin-top: 4px; }
+        .tip-box { background: #1a1a1a; border-left: 3px solid #ffd900; padding: 14px 18px; border-radius: 0 6px 6px 0; margin-top: 20px; }
+        .tip-box p { color: #ccc; font-size: 14px; line-height: 1.6; }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="logo"><img src="images/logo.jpg" alt="Selfitness Club Logo"></div>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#classes">Classes</a></li>
+        <li><a href="index.html#membership">Membership</a></li>
+        <li><a href="index.html#about">About Us</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="login-signup"><a href="login.html">Login/Signup</a></div>
+</nav>
+
+<section class="inner-section">
+    <div class="left-section">
+        <div class="upload-box">
+            <img src="images/default-profile-image.jpg" alt="Profile Picture" id="profile-preview">
+            <input type="file" id="profile-picture" accept="image/*">
+            <label for="profile-picture">Upload Image</label>
+        </div>
+        <ul class="account-options">
+            <li><a href="account.html">Account settings</a></li>
+            <li><a href="trainers.html">Trainers</a></li>
+            <li><a href="payment.html">Payment</a></li>
+            <li><a href="dashboard.html">My reports</a></li>
+            <li><a href="detox.html">Detox Plans</a></li>
+            <li><a href="diet.html" class="active">Diet Plans</a></li>
+            <li><a href="recipes.html">Recipes</a></li>
+            <li><a href="trainathome.html">Train at home</a></li>
+            <li><a href="#" class="signout-link">Sign out</a></li>
+        </ul>
+    </div>
+    <div class="right-section">
+        <h3>DIET PLANS</h3>
+        <div class="plan-tabs">
+            <div class="plan-tab active" onclick="showPlan('weightloss', this)">Weight Loss</div>
+            <div class="plan-tab" onclick="showPlan('muscle', this)">Muscle Gain</div>
+            <div class="plan-tab" onclick="showPlan('maintenance', this)">Maintenance</div>
+        </div>
+
+        <!-- Weight Loss Plan -->
+        <div class="plan-content active" id="plan-weightloss">
+            <p style="color:#aaa;margin-bottom:16px;">A calorie-deficit plan focused on whole foods, lean protein, and steady fat loss without sacrificing energy.</p>
+            <div class="macro-bar">
+                <div class="macro"><div class="val">1,600</div><div class="lbl">Calories/day</div></div>
+                <div class="macro"><div class="val">40%</div><div class="lbl">Protein</div></div>
+                <div class="macro"><div class="val">30%</div><div class="lbl">Carbs</div></div>
+                <div class="macro"><div class="val">30%</div><div class="lbl">Healthy Fats</div></div>
+            </div>
+            <div class="meal-grid">
+                <div class="meal-card">
+                    <h4>🌅 Breakfast</h4>
+                    <ul>
+                        <li>3 egg whites + 1 whole egg scrambled</li>
+                        <li>1 slice whole-grain toast</li>
+                        <li>½ avocado</li>
+                        <li>Black coffee or green tea</li>
+                    </ul>
+                </div>
+                <div class="meal-card">
+                    <h4>☀️ Lunch</h4>
+                    <ul>
+                        <li>Grilled chicken breast (150g)</li>
+                        <li>Large mixed salad (spinach, tomato, cucumber)</li>
+                        <li>2 tbsp olive oil & lemon dressing</li>
+                        <li>½ cup brown rice</li>
+                    </ul>
+                </div>
+                <div class="meal-card">
+                    <h4>🌙 Dinner</h4>
+                    <ul>
+                        <li>Baked tilapia or salmon (150g)</li>
+                        <li>Steamed broccoli & carrots</li>
+                        <li>Small sweet potato</li>
+                        <li>Herbal tea</li>
+                    </ul>
+                </div>
+                <div class="meal-card">
+                    <h4>🍎 Snacks</h4>
+                    <ul>
+                        <li>Apple + 1 tbsp almond butter</li>
+                        <li>Greek yoghurt (no sugar)</li>
+                        <li>Handful of almonds</li>
+                        <li>Cucumber slices + hummus</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="tip-box"><p><strong style="color:#ffd900;">Tip:</strong> Drink at least 2.5 litres of water daily. Avoid sugary drinks, processed snacks, and white bread. Eat every 3–4 hours to keep metabolism active.</p></div>
+        </div>
+
+        <!-- Muscle Gain Plan -->
+        <div class="plan-content" id="plan-muscle">
+            <p style="color:#aaa;margin-bottom:16px;">A calorie-surplus plan rich in protein and complex carbs to fuel muscle growth and recovery.</p>
+            <div class="macro-bar">
+                <div class="macro"><div class="val">2,800</div><div class="lbl">Calories/day</div></div>
+                <div class="macro"><div class="val">35%</div><div class="lbl">Protein</div></div>
+                <div class="macro"><div class="val">45%</div><div class="lbl">Carbs</div></div>
+                <div class="macro"><div class="val">20%</div><div class="lbl">Healthy Fats</div></div>
+            </div>
+            <div class="meal-grid">
+                <div class="meal-card">
+                    <h4>🌅 Breakfast</h4>
+                    <ul>
+                        <li>4 whole eggs scrambled</li>
+                        <li>2 slices whole-grain toast</li>
+                        <li>1 banana</li>
+                        <li>Protein shake (25g protein)</li>
+                    </ul>
+                </div>
+                <div class="meal-card">
+                    <h4>☀️ Lunch</h4>
+                    <ul>
+                        <li>200g grilled chicken or beef</li>
+                        <li>1 cup white rice</li>
+                        <li>Steamed vegetables</li>
+                        <li>1 tbsp olive oil</li>
+                    </ul>
+                </div>
+                <div class="meal-card">
+                    <h4>🌙 Dinner</h4>
+                    <ul>
+                        <li>200g grilled salmon or lean beef</li>
+                        <li>Large baked potato</li>
+                        <li>Mixed vegetables</li>
+                        <li>Cottage cheese (before bed)</li>
+                    </ul>
+                </div>
+                <div class="meal-card">
+                    <h4>💪 Pre/Post Workout</h4>
+                    <ul>
+                        <li>Pre: Oats + banana + peanut butter</li>
+                        <li>Post: Protein shake + dextrose</li>
+                        <li>Mid-morning: Tuna + crackers</li>
+                        <li>Mid-afternoon: Nuts + dried fruit</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="tip-box"><p><strong style="color:#ffd900;">Tip:</strong> Aim for 1.6–2.2g of protein per kg of body weight. Eat within 30 minutes after training to maximise recovery and muscle synthesis.</p></div>
+        </div>
+
+        <!-- Maintenance Plan -->
+        <div class="plan-content" id="plan-maintenance">
+            <p style="color:#aaa;margin-bottom:16px;">A balanced plan to maintain your current weight and fitness level with varied, nutrient-dense meals.</p>
+            <div class="macro-bar">
+                <div class="macro"><div class="val">2,200</div><div class="lbl">Calories/day</div></div>
+                <div class="macro"><div class="val">30%</div><div class="lbl">Protein</div></div>
+                <div class="macro"><div class="val">40%</div><div class="lbl">Carbs</div></div>
+                <div class="macro"><div class="val">30%</div><div class="lbl">Healthy Fats</div></div>
+            </div>
+            <div class="meal-grid">
+                <div class="meal-card">
+                    <h4>🌅 Breakfast</h4>
+                    <ul>
+                        <li>Oatmeal with berries & honey</li>
+                        <li>2 boiled eggs</li>
+                        <li>Glass of milk or soy milk</li>
+                        <li>Orange juice (fresh)</li>
+                    </ul>
+                </div>
+                <div class="meal-card">
+                    <h4>☀️ Lunch</h4>
+                    <ul>
+                        <li>Grilled chicken or fish (150g)</li>
+                        <li>½ cup quinoa or rice</li>
+                        <li>Side salad</li>
+                        <li>Fruit for dessert</li>
+                    </ul>
+                </div>
+                <div class="meal-card">
+                    <h4>🌙 Dinner</h4>
+                    <ul>
+                        <li>Lean protein of choice (140g)</li>
+                        <li>Roasted vegetables</li>
+                        <li>Small serving whole-grain pasta</li>
+                        <li>Olive oil dressing</li>
+                    </ul>
+                </div>
+                <div class="meal-card">
+                    <h4>🍎 Snacks</h4>
+                    <ul>
+                        <li>Mixed nuts & seeds</li>
+                        <li>Fresh fruit</li>
+                        <li>Greek yoghurt</li>
+                        <li>Dark chocolate (1–2 squares)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="tip-box"><p><strong style="color:#ffd900;">Tip:</strong> Consistency is key for maintenance. Eat a variety of colourful vegetables, stay hydrated, and allow yourself occasional treats in moderation.</p></div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-left">
+        <img src="images/logo.jpg" alt="Selfitness Club Logo">
+        <p>Welcome to SelFitness Club.</p>
+    </div>
+    <div class="footer-center">
+        <h3>Quick Links</h3>
+        <ul>
+            <li><a href="index.html#about" style="color:#fff;text-decoration:none;">About Us</a></li>
+            <li><a href="index.html#membership" style="color:#fff;text-decoration:none;">Membership</a></li>
+            <li><a href="index.html#classes" style="color:#fff;text-decoration:none;">Classes</a></li>
+        </ul>
+    </div>
+    <div class="footer-right">
+        <h3>Contact Info</h3>
+        <p>64 New Rd, Madina</p>
+        <p>+233501413493</p>
+    </div>
+    <p class="footer-bottom">2024 Selfitness Club. All rights reserved.</p>
+</footer>
+
+<script>
+    function showPlan(id, el) {
+        document.querySelectorAll('.plan-content').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.plan-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById('plan-' + id).classList.add('active');
+        el.classList.add('active');
+    }
+    document.querySelector('.signout-link').addEventListener('click', function(e) {
+        e.preventDefault(); localStorage.removeItem('token'); window.location.href = 'login.html';
+    });
+    document.getElementById('profile-picture').addEventListener('change', function() {
+        if (this.files[0]) { const r = new FileReader(); r.onload = e => document.getElementById('profile-preview').src = e.target.result; r.readAsDataURL(this.files[0]); }
+    });
+</script>
+</body>
+</html>

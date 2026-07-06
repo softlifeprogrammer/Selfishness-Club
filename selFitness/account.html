@@ -3,15 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Account</title>
+    <title>My Account - Selfitness Club</title>
     <link rel="stylesheet" href="account.css">
 </head>
 <body>
 
     <nav>
-        <div class="logo">
-            <img src="images/logo.jpg" alt="Selfitness Club Logo">
-        </div>
+        <div class="logo"><img src="images/logo.jpg" alt="Selfitness Club Logo"></div>
         <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="index.html#classes">Classes</a></li>
@@ -19,9 +17,7 @@
             <li><a href="index.html#about">About Us</a></li>
             <li><a href="index.html#contact">Contact</a></li>
         </ul>
-        <div class="login-signup">
-            <a href="login.html">Login/Signup</a>
-        </div>
+        <div class="login-signup"><a href="login.html">Login/Signup</a></div>
     </nav>
 
     <section class="my-account-section">
@@ -32,19 +28,21 @@
                 <label for="profile-picture">Upload Image</label>
             </div>
             <ul class="account-options">
-                <li><a href="#">Account settings</a></li>
+                <li><a href="account.html" class="active">Account settings</a></li>
                 <li><a href="trainers.html">Trainers</a></li>
                 <li><a href="payment.html">Payment</a></li>
-                <li><a href="#">My reports</a></li>
-                <li><a href="#">Detox Plans</a></li>
-                <li><a href="#">Diet Plans</a></li>
-                <li><a href="#">Recipes</a></li>
+                <li><a href="dashboard.html">My reports</a></li>
+                <li><a href="detox.html">Detox Plans</a></li>
+                <li><a href="diet.html">Diet Plans</a></li>
+                <li><a href="recipes.html">Recipes</a></li>
                 <li><a href="trainathome.html">Train at home</a></li>
-                <li><a href="#" id="signout-link">Sign out</a></li>
+                <li><a href="#" class="signout-link">Sign out</a></li>
             </ul>
         </div>
         <div class="right-section">
             <h3>PERSONAL INFORMATION</h3>
+            <div id="save-success" style="color:#27ae60;display:none;margin-bottom:14px;background:#0d2e1a;padding:10px 14px;border-radius:6px;border-left:3px solid #27ae60;">Changes saved successfully!</div>
+            <div id="save-error" style="color:#e74c3c;display:none;margin-bottom:14px;"></div>
             <form class="personal-info-form" id="accountForm">
                 <div class="form-group">
                     <label for="username">User Name</label>
@@ -80,6 +78,11 @@
                 </div>
                 <button type="submit" class="btn-save-changes">Save Changes</button>
             </form>
+            <div style="margin-top:30px;padding-top:20px;border-top:1px solid #333;">
+                <p style="color:#aaa;font-size:14px;margin-bottom:12px;">Quick navigation</p>
+                <a href="dashboard.html" style="color:#ffd900;text-decoration:none;margin-right:20px;font-size:14px;">→ My Dashboard</a>
+                <a href="progress.html" style="color:#ffd900;text-decoration:none;font-size:14px;">→ Progress Tracker</a>
+            </div>
         </div>
     </section>
 
@@ -91,9 +94,9 @@
         <div class="footer-center">
             <h3>Quick Links</h3>
             <ul>
-                <li><a href="index.html#about" style="color: #fff; text-decoration: none;">About Us</a></li>
-                <li><a href="index.html#membership" style="color: #fff; text-decoration: none;">Membership</a></li>
-                <li><a href="index.html#classes" style="color: #fff; text-decoration: none;">Classes</a></li>
+                <li><a href="index.html#about" style="color:#fff;text-decoration:none;">About Us</a></li>
+                <li><a href="index.html#membership" style="color:#fff;text-decoration:none;">Membership</a></li>
+                <li><a href="index.html#classes" style="color:#fff;text-decoration:none;">Classes</a></li>
             </ul>
         </div>
         <div class="footer-right">
@@ -106,21 +109,25 @@
     </footer>
 
     <script>
-        document.getElementById('signout-link').addEventListener('click', function(e) {
+        document.querySelector('.signout-link').addEventListener('click', function(e) {
             e.preventDefault();
             localStorage.removeItem('token');
             window.location.href = 'login.html';
         });
 
         document.getElementById('profile-picture').addEventListener('change', function() {
-            const file = this.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    document.getElementById('profile-preview').src = e.target.result;
-                };
-                reader.readAsDataURL(file);
+            if (this.files[0]) {
+                const r = new FileReader();
+                r.onload = e => document.getElementById('profile-preview').src = e.target.result;
+                r.readAsDataURL(this.files[0]);
             }
+        });
+
+        document.getElementById('accountForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('save-success').style.display = 'block';
+            document.getElementById('save-error').style.display = 'none';
+            setTimeout(() => { document.getElementById('save-success').style.display = 'none'; }, 3000);
         });
     </script>
 

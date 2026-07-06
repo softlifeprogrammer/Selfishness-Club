@@ -34,13 +34,13 @@
             <ul class="account-options">
                 <li><a href="account.html">Account settings</a></li>
                 <li><a href="trainers.html">Trainers</a></li>
-                <li><a href="payment.html">Payment</a></li>
-                <li><a href="#">My reports</a></li>
-                <li><a href="#">Detox Plans</a></li>
-                <li><a href="#">Diet Plans</a></li>
-                <li><a href="#">Recipes</a></li>
+                <li><a href="payment.html" class="active">Payment</a></li>
+                <li><a href="dashboard.html">My reports</a></li>
+                <li><a href="detox.html">Detox Plans</a></li>
+                <li><a href="diet.html">Diet Plans</a></li>
+                <li><a href="recipes.html">Recipes</a></li>
                 <li><a href="trainathome.html">Train at home</a></li>
-                <li><a href="#">Sign out</a></li>
+                <li><a href="#" class="signout-link">Sign out</a></li>
             </ul>
         </div>
         <div class="right-section">
@@ -114,6 +114,14 @@
 
     <script src="https://js.paystack.co/v1/inline.js"></script>
     <script src="payment.js"></script>
+    <script>
+        document.querySelector('.signout-link').addEventListener('click', function(e) {
+            e.preventDefault(); localStorage.removeItem('token'); window.location.href = 'login.html';
+        });
+        document.getElementById('profile-picture').addEventListener('change', function() {
+            if (this.files[0]) { const r = new FileReader(); r.onload = e => document.getElementById('profile-preview').src = e.target.result; r.readAsDataURL(this.files[0]); }
+        });
+    </script>
 
 </body>
 </html>

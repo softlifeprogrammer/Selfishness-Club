@@ -198,7 +198,9 @@
             <h2>CONTACT US</h2>
         </div>
         <p class="contact-message">For all enquiries, please email us using the form below.</p>
-        <form class="contact-form" action="#" method="post">
+        <div id="contact-success" style="display:none;color:#27ae60;background:#0d2e1a;border-left:3px solid #27ae60;padding:12px 16px;border-radius:0 6px 6px 0;margin-bottom:14px;">Your message has been sent! We'll get back to you soon.</div>
+        <div id="contact-error" style="display:none;color:#e74c3c;margin-bottom:14px;"></div>
+        <form class="contact-form" id="contactForm">
             <div class="form-group">
                 <label class="form-label" for="name">Your Name (required)</label>
                 <input type="text" id="name" name="name" required>
@@ -215,8 +217,36 @@
                 <label class="form-label" for="message">Your Message</label>
                 <textarea id="message" name="message" rows="5"></textarea>
             </div>
-            <button type="submit" class="btn btn-primary">Send</button>
+            <button type="submit" class="btn btn-primary" id="contact-btn">Send</button>
         </form>
+        <script>
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('contact-btn');
+            const suc = document.getElementById('contact-success');
+            const err = document.getElementById('contact-error');
+            suc.style.display = 'none'; err.style.display = 'none';
+            btn.textContent = 'Sending...'; btn.disabled = true;
+            try {
+                const res = await fetch('http://localhost:3000/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: document.getElementById('name').value,
+                        email: document.getElementById('email').value,
+                        subject: document.getElementById('subject').value,
+                        message: document.getElementById('message').value
+                    })
+                });
+                const data = await res.json();
+                if (res.ok) { suc.style.display = 'block'; this.reset(); }
+                else { err.textContent = data.message; err.style.display = 'block'; }
+            } catch(e) {
+                err.textContent = 'Could not send message. Please try again later or call us directly.';
+                err.style.display = 'block';
+            } finally { btn.textContent = 'Send'; btn.disabled = false; }
+        });
+        </script>
     </div>
 </section>
 <!-- Footer Section -->

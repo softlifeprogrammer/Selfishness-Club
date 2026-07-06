@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Tracker - Selfitness Club</title>
+    <link rel="stylesheet" href="inner.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .progress-grid { display: flex; gap: 20px; flex-wrap: wrap; }
+        .log-panel { flex: 1; min-width: 280px; }
+        .chart-panel { flex: 2; min-width: 320px; }
+        .chart-wrap { background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+        .chart-wrap h4 { color: #ffd900; margin-bottom: 14px; }
+        .log-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+        .log-table th { color: #ffd900; text-align: left; padding: 8px 10px; border-bottom: 1px solid #333; }
+        .log-table td { padding: 8px 10px; border-bottom: 1px solid #222; color: #ccc; }
+        .log-table tr:hover td { background: #1a1a1a; }
+        .section-title { color: #ffd900; margin: 24px 0 14px; font-size: 1.05rem; border-bottom: 1px solid #333; padding-bottom: 8px; }
+        .filter-row { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+        .filter-row select { background:#222; border:1px solid #444; color:#fff; padding:6px 10px; border-radius:5px; }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="logo"><img src="images/logo.jpg" alt="Selfitness Club Logo"></div>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#classes">Classes</a></li>
+        <li><a href="index.html#membership">Membership</a></li>
+        <li><a href="index.html#about">About Us</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="login-signup"><a href="login.html">Login/Signup</a></div>
+</nav>
+
+<section class="inner-section">
+    <div class="left-section">
+        <div class="upload-box">
+            <img src="images/default-profile-image.jpg" alt="Profile Picture" id="profile-preview">
+            <input type="file" id="profile-picture" accept="image/*">
+            <label for="profile-picture">Upload Image</label>
+        </div>
+        <ul class="account-options">
+            <li><a href="account.html">Account settings</a></li>
+            <li><a href="trainers.html">Trainers</a></li>
+            <li><a href="payment.html">Payment</a></li>
+            <li><a href="dashboard.html">My reports</a></li>
+            <li><a href="detox.html">Detox Plans</a></li>
+            <li><a href="diet.html">Diet Plans</a></li>
+            <li><a href="recipes.html">Recipes</a></li>
+            <li><a href="trainathome.html">Train at home</a></li>
+            <li><a href="#" class="signout-link">Sign out</a></li>
+        </ul>
+    </div>
+    <div class="right-section">
+        <h3>PROGRESS TRACKER</h3>
+        <div class="progress-grid">
+            <div class="log-panel">
+                <div class="chart-wrap">
+                    <h4>Log a Workout</h4>
+                    <p class="msg-error" id="err"></p>
+                    <p class="msg-success" id="suc"></p>
+                    <form id="logForm">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="log-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Exercise</label>
+                            <input type="text" id="log-exercise" placeholder="e.g. Bench Press, Squats" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Sets</label>
+                            <input type="number" id="log-sets" placeholder="e.g. 3" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Reps</label>
+                            <input type="number" id="log-reps" placeholder="e.g. 10" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Weight (kg)</label>
+                            <input type="number" id="log-weight" placeholder="e.g. 60" step="0.5" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Duration (min)</label>
+                            <input type="number" id="log-duration" placeholder="e.g. 45" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Notes</label>
+                            <textarea id="log-notes" rows="2" placeholder="How did it feel?"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Save Entry</button>
+                    </form>
+                </div>
+            </div>
+            <div class="chart-panel">
+                <div class="chart-wrap">
+                    <h4>Weight Over Time</h4>
+                    <div class="filter-row">
+                        <select id="chart-exercise-filter"><option value="">All exercises</option></select>
+                    </div>
+                    <canvas id="weightChart" height="180"></canvas>
+                </div>
+                <div class="chart-wrap">
+                    <h4>Workouts Per Week</h4>
+                    <canvas id="frequencyChart" height="160"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">Workout Log</div>
+        <div class="filter-row">
+            <select id="filter-exercise"><option value="">All exercises</option></select>
+        </div>
+        <table class="log-table">
+            <thead>
+                <tr><th>Date</th><th>Exercise</th><th>Sets</th><th>Reps</th><th>Weight (kg)</th><th>Duration</th><th>Notes</th><th></th></tr>
+            </thead>
+            <tbody id="log-tbody"><tr><td colspan="8" style="color:#666;padding:20px;">Loading...</td></tr></tbody>
+        </table>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-left">
+        <img src="images/logo.jpg" alt="Selfitness Club Logo">
+        <p>Welcome to SelFitness Club.</p>
+    </div>
+    <div class="footer-center">
+        <h3>Quick Links</h3>
+        <ul>
+            <li><a href="index.html#about" style="color:#fff;text-decoration:none;">About Us</a></li>
+            <li><a href="index.html#membership" style="color:#fff;text-decoration:none;">Membership</a></li>
+            <li><a href="index.html#classes" style="color:#fff;text-decoration:none;">Classes</a></li>
+        </ul>
+    </div>
+    <div class="footer-right">
+        <h3>Contact Info</h3>
+        <p>64 New Rd, Madina</p>
+        <p>+233501413493</p>
+    </div>
+    <p class="footer-bottom">2024 Selfitness Club. All rights reserved.</p>
+</footer>
+
+<script>
+    const API = 'http://localhost:3000';
+    const token = localStorage.getItem('token');
+    const headers = { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' };
+    let allEntries = [];
+    let weightChartInst, freqChartInst;
+
+    document.querySelector('.signout-link').addEventListener('click', function(e) {
+        e.preventDefault(); localStorage.removeItem('token'); window.location.href = 'login.html';
+    });
+
+    document.getElementById('profile-picture').addEventListener('change', function() {
+        if (this.files[0]) {
+            const r = new FileReader();
+            r.onload = e => document.getElementById('profile-preview').src = e.target.result;
+            r.readAsDataURL(this.files[0]);
+        }
+    });
+
+    document.getElementById('log-date').valueAsDate = new Date();
+
+    document.getElementById('logForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const err = document.getElementById('err');
+        const suc = document.getElementById('suc');
+        err.style.display = 'none'; suc.style.display = 'none';
+
+        const body = {
+            date: document.getElementById('log-date').value,
+            exercise: document.getElementById('log-exercise').value,
+            sets: parseInt(document.getElementById('log-sets').value) || undefined,
+            reps: parseInt(document.getElementById('log-reps').value) || undefined,
+            weight: parseFloat(document.getElementById('log-weight').value) || undefined,
+            duration: parseInt(document.getElementById('log-duration').value) || undefined,
+            notes: document.getElementById('log-notes').value,
+        };
+
+        try {
+            const res = await fetch(`${API}/progress`, { method: 'POST', headers, body: JSON.stringify(body) });
+            const data = await res.json();
+            if (!res.ok) { err.textContent = data.message; err.style.display = 'block'; return; }
+            suc.textContent = 'Workout saved!'; suc.style.display = 'block';
+            this.reset(); document.getElementById('log-date').valueAsDate = new Date();
+            await loadEntries();
+        } catch (e) {
+            err.textContent = 'Could not connect to server.'; err.style.display = 'block';
+        }
+    });
+
+    async function loadEntries() {
+        try {
+            const res = await fetch(`${API}/progress`, { headers: { 'Authorization': `Bearer ${token}` } });
+            allEntries = await res.json();
+            populateFilters();
+            renderTable(allEntries);
+            renderCharts(allEntries);
+        } catch (e) { }
+    }
+
+    function populateFilters() {
+        const exercises = [...new Set(allEntries.map(e => e.exercise))];
+        [document.getElementById('filter-exercise'), document.getElementById('chart-exercise-filter')].forEach(sel => {
+            const cur = sel.value;
+            sel.innerHTML = '<option value="">All exercises</option>' + exercises.map(ex => `<option value="${ex}" ${ex===cur?'selected':''}>${ex}</option>`).join('');
+        });
+    }
+
+    function renderTable(entries) {
+        const tbody = document.getElementById('log-tbody');
+        if (entries.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="8" style="color:#666;padding:20px;">No entries yet. Log your first workout!</td></tr>';
+            return;
+        }
+        tbody.innerHTML = [...entries].reverse().map(e => `
+            <tr>
+                <td>${e.date}</td>
+                <td style="color:#fff">${e.exercise}</td>
+                <td>${e.sets || '-'}</td>
+                <td>${e.reps || '-'}</td>
+                <td>${e.weight || '-'}</td>
+                <td>${e.duration ? e.duration + ' min' : '-'}</td>
+                <td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${e.notes || '-'}</td>
+                <td><button class="btn-danger" onclick="deleteEntry('${e._id}')">✕</button></td>
+            </tr>`).join('');
+    }
+
+    function renderCharts(entries) {
+        const labels = entries.map(e => e.date);
+        const weights = entries.map(e => e.weight || null);
+
+        if (weightChartInst) weightChartInst.destroy();
+        weightChartInst = new Chart(document.getElementById('weightChart'), {
+            type: 'line',
+            data: {
+                labels,
+                datasets: [{
+                    label: 'Weight (kg)',
+                    data: weights,
+                    borderColor: '#ffd900',
+                    backgroundColor: 'rgba(255,217,0,0.15)',
+                    tension: 0.3,
+                    pointBackgroundColor: '#ffd900',
+                    spanGaps: true,
+                }]
+            },
+            options: {
+                plugins: { legend: { labels: { color: '#ccc' } } },
+                scales: {
+                    x: { ticks: { color: '#aaa' }, grid: { color: '#222' } },
+                    y: { ticks: { color: '#aaa' }, grid: { color: '#222' } }
+                }
+            }
+        });
+
+        const weekMap = {};
+        entries.forEach(e => {
+            const d = new Date(e.date);
+            const week = `W${getWeekNumber(d)} ${d.getFullYear()}`;
+            weekMap[week] = (weekMap[week] || 0) + 1;
+        });
+        if (freqChartInst) freqChartInst.destroy();
+        freqChartInst = new Chart(document.getElementById('frequencyChart'), {
+            type: 'bar',
+            data: {
+                labels: Object.keys(weekMap),
+                datasets: [{
+                    label: 'Workouts',
+                    data: Object.values(weekMap),
+                    backgroundColor: '#ffd900',
+                }]
+            },
+            options: {
+                plugins: { legend: { labels: { color: '#ccc' } } },
+                scales: {
+                    x: { ticks: { color: '#aaa' }, grid: { color: '#222' } },
+                    y: { ticks: { color: '#aaa', stepSize: 1 }, grid: { color: '#222' } }
+                }
+            }
+        });
+    }
+
+    function getWeekNumber(d) {
+        const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+        const dayNum = date.getUTCDay() || 7;
+        date.setUTCDate(date.getUTCDate() + 4 - dayNum);
+        const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+        return Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+    }
+
+    async function deleteEntry(id) {
+        if (!confirm('Delete this entry?')) return;
+        await fetch(`${API}/progress/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } });
+        await loadEntries();
+    }
+
+    document.getElementById('filter-exercise').addEventListener('change', function() {
+        const val = this.value;
+        renderTable(val ? allEntries.filter(e => e.exercise === val) : allEntries);
+    });
+
+    document.getElementById('chart-exercise-filter').addEventListener('change', function() {
+        const val = this.value;
+        renderCharts(val ? allEntries.filter(e => e.exercise === val) : allEntries);
+    });
+
+    loadEntries();
+</script>
+</body>
+</html>
