@@ -82,7 +82,26 @@
             nav2.setAttribute('aria-label', 'Main navigation');
         }
 
-        /* ── 7. Ensure all images without alt text get one ── */
+        /* ── 7. Back-to-top button ── */
+        const btt = document.createElement('button');
+        btt.className = 'back-to-top';
+        btt.setAttribute('aria-label', 'Back to top');
+        btt.innerHTML = '&#8679;';
+        document.body.appendChild(btt);
+
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 300) {
+                btt.classList.add('visible');
+            } else {
+                btt.classList.remove('visible');
+            }
+        }, { passive: true });
+
+        btt.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        /* ── 8. Ensure all images without alt text get one ── */
         document.querySelectorAll('img:not([alt])').forEach(function (img) {
             img.setAttribute('alt', '');
         });
