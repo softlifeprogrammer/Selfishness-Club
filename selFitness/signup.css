@@ -176,3 +176,19 @@ footer {
     margin-top: 20px;
     flex-basis: 100%; /* Full width for bottom text */
 }
+
+/* ============================================
+   RESPONSIVE — signup.css
+   ============================================ */
+@media (max-width: 768px) {
+    .login-signup a { padding: 10px 18px !important; font-size: 14px; }
+    .signup-section { padding: 40px 16px; }
+    .signup-container { padding: 24px 18px; max-width: 100%; box-sizing: border-box; }
+
+    footer { flex-direction: column; padding: 24px 16px; }
+    .footer-left, .footer-center, .footer-right {
+        flex-basis: 100% !important;
+        width: 100% !important;
+        margin-bottom: 20px;
+    }
+}

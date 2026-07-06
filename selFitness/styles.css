@@ -475,3 +475,57 @@ footer {
 
 
 
+
+/* ============================================
+   RESPONSIVE — styles.css
+   ============================================ */
+@media (max-width: 768px) {
+    /* Nav button fix */
+    .login-signup a { padding: 10px 18px; font-size: 14px; }
+
+    /* Hero */
+    .hero { height: 70vw; min-height: 300px; }
+    .hero img { height: 100%; object-fit: cover; }
+    .hero-content h1 { font-size: 1.8rem; margin-bottom: 12px; }
+    .hero-content p { font-size: 0.95rem; margin-bottom: 18px; padding: 0 12px; }
+    .btn { padding: 12px 26px; font-size: 14px; }
+
+    /* About */
+    .about-us { padding: 50px 16px; }
+    .about-content h3 { font-size: 1.8rem; }
+    .about-highlight { font-size: 1.2rem; }
+    .about-description, .feature-content p { font-size: 1rem; }
+    .features { flex-direction: column; gap: 24px; margin-top: 30px; }
+    .feature { width: 100%; }
+    .feature img:hover { transform: none; }
+    .feature-content:hover { transform: none; }
+
+    /* Services */
+    .services { padding: 50px 12px; }
+    .services-heading { font-size: 1.6rem; }
+    .service { width: calc(100% - 24px); margin: 10px 12px; }
+    .service h4 { font-size: 1.2rem; }
+    .service p { font-size: 1rem; }
+    .service:hover { transform: none; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+
+    /* Membership table */
+    .membership-pricing { padding: 50px 0; }
+    .pricing { font-size: 2.5rem; }
+    .pricing-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { min-width: 520px; }
+    .pricing-table tbody tr:hover { transform: none; }
+    th, td { padding: 10px 8px; font-size: 13px; }
+
+    /* Contact */
+    .contact { padding: 50px 16px; }
+    .contact-form { padding: 0; }
+    .contact-heading h2 { font-size: 2rem; }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 { font-size: 1.4rem; }
+    .hero-content p { font-size: 0.9rem; }
+    .btn { padding: 10px 20px; }
+    .about-content h3 { font-size: 1.5rem; }
+    .pricing { font-size: 2rem; }
+}

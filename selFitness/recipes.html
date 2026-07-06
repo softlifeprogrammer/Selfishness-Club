@@ -41,6 +41,7 @@
         .filter-btn { padding: 7px 18px; border-radius: 16px; border: 1px solid #444; background: #222; color: #ccc; cursor: pointer; font-size: 13px; }
         .filter-btn.active, .filter-btn:hover { background: #ffd900; color: #000; border-color: #ffd900; font-weight: bold; }
     </style>
+    <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 <nav>
@@ -331,5 +332,6 @@
         if (this.files[0]) { const r = new FileReader(); r.onload = e => document.getElementById('profile-preview').src = e.target.result; r.readAsDataURL(this.files[0]); }
     });
 </script>
+    <script src="mobile.js"></script>
 </body>
 </html>

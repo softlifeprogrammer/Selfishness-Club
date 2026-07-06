@@ -29,6 +29,7 @@
         .schedule-table tr:nth-child(even) td { background: #1a1a1a; }
         .tip-box { background: #1a1a1a; border-left: 3px solid #ffd900; padding: 14px 18px; border-radius: 0 6px 6px 0; margin-top: 24px; }
     </style>
+    <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 <nav>
@@ -178,5 +179,6 @@
         if (this.files[0]) { const r = new FileReader(); r.onload = e => document.getElementById('profile-preview').src = e.target.result; r.readAsDataURL(this.files[0]); }
     });
 </script>
+    <script src="mobile.js"></script>
 </body>
 </html>

@@ -1,0 +1,124 @@
+/* ============================================
+   SHARED MOBILE / RESPONSIVE STYLES
+   Hamburger nav + footer + common breakpoints
+   ============================================ */
+
+/* Mobile-only login item — hidden on desktop */
+.mobile-login-item { display: none; }
+
+/* ---- Hamburger button (hidden on desktop) ---- */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px 12px;
+    background: none;
+    border: none;
+    margin-left: auto;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+.hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: #fff;
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ============================================
+   MOBILE BREAKPOINT — 768px
+   ============================================ */
+@media (max-width: 768px) {
+
+    /* --- Nav --- */
+    .hamburger { display: flex; }
+
+    nav {
+        flex-wrap: wrap;
+        padding: 8px 14px;
+        position: relative;
+    }
+
+    .logo img { height: 46px !important; }
+
+    /* Desktop nav list → mobile dropdown */
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #111;
+        flex-direction: column;
+        z-index: 200;
+        padding: 6px 0 12px;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.6);
+        width: 100%;
+        margin: 0;
+        list-style: none;
+    }
+    nav ul.open { display: flex; }
+
+    nav ul li {
+        display: block !important;
+        margin: 0 !important;
+    }
+    nav ul li a {
+        display: block !important;
+        padding: 12px 20px !important;
+        border-bottom: 1px solid #222;
+        font-size: 15px;
+    }
+    nav ul li a:hover {
+        background: #ffd900 !important;
+        color: #000 !important;
+        border-radius: 0 !important;
+    }
+
+    /* Mobile Login/Signup link shown in dropdown */
+    .mobile-login-item { display: block; }
+    .mobile-login-item a {
+        color: #ffd900 !important;
+        font-weight: bold;
+    }
+
+    /* Hide the desktop pill button on mobile */
+    .login-signup { display: none !important; }
+
+    /* --- Footer --- */
+    footer {
+        flex-direction: column !important;
+        padding: 28px 18px !important;
+        display: flex !important;
+    }
+    .footer-left,
+    .footer-center,
+    .footer-right {
+        width: 100% !important;
+        display: block !important;
+        flex-basis: 100% !important;
+        margin-bottom: 22px;
+        text-align: left;
+    }
+    .footer-left img { margin-bottom: 10px; }
+    .footer-bottom {
+        width: 100% !important;
+        text-align: center;
+        font-size: 12px;
+    }
+}
+
+/* ============================================
+   SMALL PHONES — 480px
+   ============================================ */
+@media (max-width: 480px) {
+    nav { padding: 6px 10px; }
+    .logo img { height: 38px !important; }
+}
