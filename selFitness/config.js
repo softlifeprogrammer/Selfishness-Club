@@ -7,15 +7,14 @@
     var api;
 
     if (loc.hostname === 'localhost' || loc.hostname === '127.0.0.1') {
-        /* Local development */
+        /* Local development — frontend on 5000, backend on 3000 */
         api = loc.protocol + '//' + loc.hostname + ':3000';
+    } else if (loc.hostname.indexOf('-5000.') !== -1) {
+        /* Replit dev preview — port encoded in subdomain */
+        api = loc.origin.replace(/-5000\./, '-3000.');
     } else {
-        /* Replit preview and production —
-           Frontend runs on port 5000, backend on 3000.
-           Replit encodes port in subdomain: name-5000.host → name-3000.host */
-        api = loc.origin
-            .replace(/-5000\./, '-3000.')    /* Replit subdomain pattern */
-            .replace(/:5000$/, ':3000');      /* Explicit port fallback    */
+        /* Production — frontend and API are served from the same origin */
+        api = loc.origin;
     }
 
     window.API_URL = api;

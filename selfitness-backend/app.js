@@ -20,7 +20,10 @@ const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'http://localhost:5000')
 
 app.use(cors({
     origin: (origin, callback) => {
-        if (!origin || allowedOrigins.some(o => origin.startsWith(o))) callback(null, true);
+        if (!origin) return callback(null, true); // server-to-server / same-origin
+        const ok = allowedOrigins.some(o => origin.startsWith(o)) ||
+                   /\.replit\.(app|dev)$/.test(origin);  // all Replit domains trusted
+        if (ok) callback(null, true);
         else callback(new Error(`CORS: origin '${origin}' not allowed`));
     },
     credentials: true,
@@ -64,6 +67,17 @@ app.use(globalLimiter);
 
 /* ── Serve uploaded profile photos ── */
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+/* ── Serve frontend static files (production: single-port deployment) ── */
+const frontendDir = path.join(__dirname, '../selFitness');
+app.use(express.static(frontendDir, {
+    setHeaders(res, filePath) {
+        const ext = path.extname(filePath).toLowerCase();
+        if (['.html', '.css', '.js'].includes(ext)) {
+            res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+        }
+    }
+}));
 
 /* ── MongoDB ── */
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/selfitness';
