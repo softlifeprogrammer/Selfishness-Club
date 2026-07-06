@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="theme.css">
     <link rel="icon" type="image/jpeg" href="images/logo.jpg">
     <meta name="description" content="Track your fitness progress with charts and stats. Log workouts and watch your improvements over time.">
+    <script src="config.js"></script>
 </head>
 <body>
 <nav>
@@ -148,7 +149,7 @@
 </footer>
 
 <script>
-    const API = 'http://localhost:3000';
+    const API = window.API_URL;
     const token = localStorage.getItem('token');
     const headers = { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' };
     let allEntries = [];

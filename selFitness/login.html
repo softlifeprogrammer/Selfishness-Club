@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="theme.css">
     <link rel="icon" type="image/jpeg" href="images/logo.jpg">
     <meta name="description" content="Sign in to your Selfitness Club account to access your dashboard, track progress, and manage your membership.">
+    <script src="config.js"></script>
 </head>
 <body>
 
@@ -71,7 +72,7 @@
 </footer>
 
 <script>
-    const API_URL = 'http://localhost:3000';
+    const API_URL = window.API_URL;
 
     document.getElementById('loginForm').addEventListener('submit', async function(e) {
         e.preventDefault();

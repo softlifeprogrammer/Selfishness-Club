@@ -1,4 +1,4 @@
-const API = 'http://localhost:3000';
+const API = window.API_URL;
 
 const packageSelect = document.getElementById('membership-package');
 const amountInput = document.getElementById('amount');
