@@ -114,25 +114,125 @@
     </footer>
 
     <script>
-        document.querySelector('.signout-link').addEventListener('click', function(e) {
-            e.preventDefault();
-            localStorage.removeItem('token');
-            window.location.href = 'login.html';
-        });
+        const token = localStorage.getItem('token');
+        if (!token) window.location.href = 'login.html';
 
-        document.getElementById('profile-picture').addEventListener('change', function() {
-            if (this.files[0]) {
-                const r = new FileReader();
-                r.onload = e => document.getElementById('profile-preview').src = e.target.result;
-                r.readAsDataURL(this.files[0]);
+        const suc = document.getElementById('save-success');
+        const err = document.getElementById('save-error');
+        const preview = document.getElementById('profile-preview');
+
+        function showMsg(el, msg, duration) {
+            el.textContent = msg || el.textContent;
+            el.style.display = 'block';
+            if (duration) setTimeout(() => el.style.display = 'none', duration);
+        }
+
+        /* ── Load profile on page open ── */
+        async function loadProfile() {
+            try {
+                const res = await fetch(`${window.API_URL}/auth/profile`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.status === 401) { window.location.href = 'login.html'; return; }
+                const user = await res.json();
+                document.getElementById('username').value   = user.username   || '';
+                document.getElementById('email').value      = user.email      || '';
+                document.getElementById('first-name').value = user.firstName  || '';
+                document.getElementById('last-name').value  = user.lastName   || '';
+                document.getElementById('mobile').value     = user.mobile     || '';
+                document.getElementById('address').value    = user.address    || '';
+                document.getElementById('occupation').value = user.occupation || '';
+                if (user.profilePicture) {
+                    preview.src = `${window.API_URL}${user.profilePicture}`;
+                }
+            } catch (e) {
+                console.error('Failed to load profile:', e);
+            }
+        }
+        loadProfile();
+
+        /* ── Profile photo upload ── */
+        document.getElementById('profile-picture').addEventListener('change', async function () {
+            if (!this.files[0]) return;
+            const file = this.files[0];
+
+            /* Instant local preview */
+            const reader = new FileReader();
+            reader.onload = e => preview.src = e.target.result;
+            reader.readAsDataURL(file);
+
+            /* Upload to backend */
+            const formData = new FormData();
+            formData.append('photo', file);
+            try {
+                const res = await fetch(`${window.API_URL}/auth/profile/photo`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    body: formData
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    preview.src = `${window.API_URL}${data.profilePicture}`;
+                    showMsg(suc, 'Profile photo updated!', 3000);
+                } else {
+                    showMsg(err, data.message || 'Photo upload failed', 4000);
+                }
+            } catch (e) {
+                showMsg(err, 'Could not upload photo. Please try again.', 4000);
             }
         });
 
-        document.getElementById('accountForm').addEventListener('submit', function(e) {
+        /* ── Save profile changes ── */
+        document.getElementById('accountForm').addEventListener('submit', async function (e) {
             e.preventDefault();
-            document.getElementById('save-success').style.display = 'block';
-            document.getElementById('save-error').style.display = 'none';
-            setTimeout(() => { document.getElementById('save-success').style.display = 'none'; }, 3000);
+            suc.style.display = 'none';
+            err.style.display = 'none';
+
+            const btn = this.querySelector('.btn-save-changes');
+            btn.textContent = 'Saving…';
+            btn.disabled = true;
+
+            const payload = {
+                username:   document.getElementById('username').value.trim(),
+                email:      document.getElementById('email').value.trim(),
+                firstName:  document.getElementById('first-name').value.trim(),
+                lastName:   document.getElementById('last-name').value.trim(),
+                mobile:     document.getElementById('mobile').value.trim(),
+                address:    document.getElementById('address').value.trim(),
+                occupation: document.getElementById('occupation').value.trim(),
+            };
+            const pw = document.getElementById('password').value;
+            if (pw) payload.password = pw;
+
+            try {
+                const res = await fetch(`${window.API_URL}/auth/profile`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    document.getElementById('password').value = '';
+                    showMsg(suc, 'Changes saved successfully!', 4000);
+                } else {
+                    showMsg(err, data.message || 'Failed to save changes');
+                }
+            } catch (e) {
+                showMsg(err, 'Could not connect to server. Please try again.');
+            } finally {
+                btn.textContent = 'Save Changes';
+                btn.disabled = false;
+            }
+        });
+
+        /* ── Sign out ── */
+        document.querySelector('.signout-link').addEventListener('click', function (e) {
+            e.preventDefault();
+            localStorage.removeItem('token');
+            window.location.href = 'login.html';
         });
     </script>
 
