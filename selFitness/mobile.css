@@ -43,7 +43,6 @@
     nav {
         flex-wrap: wrap;
         padding: 8px 14px;
-        position: relative;
     }
 
     .logo img { height: 46px !important; }
