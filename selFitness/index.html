@@ -3,16 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Selfitness Club</title>
-    <link rel="stylesheet" href="styles.css"> <!-- Link to external CSS file -->
+
+    <!-- Primary SEO -->
+    <title>Selfitness Club | Gym & Fitness Centre in Madina, Ghana</title>
+    <meta name="description" content="Selfitness Club is Madina's premier fitness centre offering yoga, spin, aerobics, booty building, and personalised training programs. Join today and unlock your potential.">
+    <meta name="keywords" content="gym, fitness, Madina, Ghana, yoga, spin class, aerobics, workout, personal training, membership">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://selfitness.club/">
+
+    <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://selfitness.club/">
+    <meta property="og:title" content="Selfitness Club | Gym & Fitness Centre in Madina, Ghana">
+    <meta property="og:description" content="Your ultimate fitness destination. Personalised workouts, cutting-edge facilities, and a supportive community — all in Madina.">
+    <meta property="og:image" content="images/background2.jpeg">
+    <meta property="og:locale" content="en_GH">
+    <meta property="og:site_name" content="Selfitness Club">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Selfitness Club | Gym & Fitness Centre in Madina">
+    <meta name="twitter:description" content="Your ultimate fitness destination. Personalised workouts, cutting-edge facilities, and a supportive community.">
+    <meta name="twitter:image" content="images/background2.jpeg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="images/logo.jpg">
+    <link rel="apple-touch-icon" href="images/logo.jpg">
+
+    <!-- Preload critical hero image -->
+    <link rel="preload" as="image" href="images/background2.jpeg">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="mobile.css">
+    <link rel="stylesheet" href="theme.css">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SportsActivityLocation",
+        "name": "Selfitness Club",
+        "description": "Premier fitness centre in Madina, Ghana offering yoga, spin, aerobics, booty building, insanity workouts, and personalised training.",
+        "url": "https://selfitness.club/",
+        "telephone": "+233501413493",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "64 New Rd",
+            "addressLocality": "Madina",
+            "addressCountry": "GH"
+        },
+        "openingHours": "Mo-Su 06:00-21:00",
+        "priceRange": "₵₵",
+        "sameAs": []
+    }
+    </script>
 </head>
 <body>
 
 <!-- Navigation Bar -->
 <nav>
     <div class="logo">
-        <img src="images/logo.jpg" alt="Selfitness Club Logo">
+        <img src="images/logo.jpg" alt="Selfitness Club Logo" loading="lazy">
     </div>
     <ul>
         <li><a href="index.html">Home</a></li>
@@ -28,7 +80,7 @@
 
 <!-- Hero Section -->
 <section class="hero">
-    <img src="images/background2.jpeg" alt="Hero Image">
+    <img src="images/background2.jpeg" alt="Hero Image" fetchpriority="high">
     <div class="hero-content">
         <div class="text-overlay">
             <h1>Welcome to Selfitness Club</h1>
@@ -50,21 +102,21 @@
             <p class="about-description">It's our commitment to your health. We deliver effective, efficient workouts paired with nutritional guidance to help you reach your fitness peak.</p>
             <div class="features">
                 <div class="feature">
-                    <img src="images/personalised-workout.JPG" alt="Personalised Workouts">
+                    <img src="images/personalised-workout.JPG" alt="Personalised Workouts" loading="lazy">
                     <div class="feature-content">
                         <h4>Personalised Workouts</h4>
                         <p>Our Expert Coaches are certified fitness pros dedicated to guiding you towards your health goals.</p>
                     </div>
                 </div>
                 <div class="feature">
-                    <img src="images/cutting-edge.JPG" alt="Cutting-edge Facilities">
+                    <img src="images/cutting-edge.JPG" alt="Cutting-edge Facilities" loading="lazy">
                     <div class="feature-content">
                         <h4>Cutting-edge Facilities</h4>
                         <p>Our state-of-the-art facilities are designed to enhance your workout experience and fuel your progress.</p>
                     </div>
                 </div>
                 <div class="feature">
-                    <img src="images/supportive-community.JPG" alt="Supportive Community">
+                    <img src="images/supportive-community.JPG" alt="Supportive Community" loading="lazy">
                     <div class="feature-content">
                         <h4>Supportive Community</h4>
                         <p>You'll train alongside like-minded people who encourage and inspire each other towards their fitness goals.</p>
@@ -84,38 +136,38 @@
         <h3 class="services-heading">TRAINING PROGRAMS</h3>
         <div class="services-content">
             <div class="service">
-                <img src="images/yoga.JPG" alt="Yoga Class">
+                <img src="images/yoga.JPG" alt="Yoga Class" loading="lazy">
                 <h4>YOGA CLASS</h4>
                 <p>Combining breath work, meditation and movement sequences, our yoga practice leaves you feeling calm and limber from tip to toe.</p>
             </div>
             <div class="service">
-                <img src="images/booty.jpg" alt="BOOTY BUILDING CLASS">
+                <img src="images/booty.jpg" alt="BOOTY BUILDING CLASS" loading="lazy">
                 <h4>BOOTY BUILDING CLASS</h4>
                 <p>At SelFitness Club we offer 12 hours service to you and your butt workout. Our trainers have learned the precise ways to help you get that butt you’ve always wanted.</p>
             </div>
             <div class="service">
-                <img src="images/spinclass.jpg" alt="SPIN CLASS">
+                <img src="images/spinclass.jpg" alt="SPIN CLASS" loading="lazy">
                 <h4>SPIN CLASS</h4>
                 <p>New to spin or want to  optimise your workout? Join our spin class. Our instructors help create a positive and motivating atmosphere where you can push yourself to your limits.</p>
             </div>
             <div class="service">
-                <img src="images/abs.jpg" alt="ABSOLUTE ABS CLASS">
+                <img src="images/abs.jpg" alt="ABSOLUTE ABS CLASS" loading="lazy">
                 <h4>ABSOLUTE ABS CLASS</h4>
                 <p>A class designed to target the area we all love to hate! Whether your goal is a 6 pack or a flat stomach… crunch, twist and plank your way to the abs you’ve always wanted. Are you ready to put your core to the test?</p>
             </div>
             <div class="service">
-                <img src="images/aerobics.jpeg" alt="AEROBICS CLASS">
+                <img src="images/aerobics.jpeg" alt="AEROBICS CLASS" loading="lazy">
                 <h4>AEROBICS CLASS</h4>
                 <p>Join the party with this energetic, upbeat aerobics class - a great workout designed to suit all fitness levels. We will lead you through an easy to follow choreographed routine to music for a total body workout.</p>
             </div>
             <div class="service">
-                <img src="images/insanity.JPG" alt="INSANITY WORKOUT">
+                <img src="images/insanity.JPG" alt="INSANITY WORKOUT" loading="lazy">
                 <h4>INSANITY WORKOUT</h4>
                 <p>Led by our expert trainers, each session is a heart-pounding, sweat-drenched journey toward total fitness. 
                     Whether you're a seasoned athlete or just starting your fitness journey, Insanity Workout will help you build strength, endurance, and mental toughness like never before. </p>
             </div>
             <div class="service">
-                <img src="images/stepboard.jpeg" alt="STEP BOARD WORKOUT">
+                <img src="images/stepboard.jpeg" alt="STEP BOARD WORKOUT" loading="lazy">
                 <h4>STEP BOARD WORKOUT</h4>
                 <p>Step up your fitness game with our Step Board Workout! 
                     This dynamic and energetic class combines cardio, strength training, and coordination exercises for a full-body workout that will leave you feeling invigorated and empowered. </p>
@@ -253,7 +305,7 @@
 <!-- Footer Section -->
 <footer>
     <div class="footer-left">
-        <img src="images/logo.jpg" alt="Selfitness Club Logo">
+        <img src="images/logo.jpg" alt="Selfitness Club Logo" loading="lazy">
         <p>Welcome to SelFitness Club. We have exciting new offers and services for you with the latest workout equipment and the best trainers in the industry.</p>
     
     </div>
@@ -278,5 +330,6 @@
 
 
     <script src="mobile.js"></script>
+    <script src="theme.js"></script>
 </body>
 </html>

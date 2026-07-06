@@ -7,17 +7,40 @@ const ROOT = path.join(__dirname, 'selFitness');
 
 const MIME = {
   '.html': 'text/html',
-  '.css': 'text/css',
-  '.js': 'application/javascript',
-  '.jpg': 'image/jpeg',
+  '.css':  'text/css',
+  '.js':   'application/javascript',
+  '.jpg':  'image/jpeg',
   '.jpeg': 'image/jpeg',
-  '.png': 'image/png',
-  '.gif': 'image/gif',
-  '.svg': 'image/svg+xml',
-  '.ico': 'image/x-icon',
+  '.png':  'image/png',
+  '.gif':  'image/gif',
+  '.svg':  'image/svg+xml',
+  '.ico':  'image/x-icon',
   '.woff': 'font/woff',
-  '.woff2': 'font/woff2',
+  '.woff2':'font/woff2',
+  '.webp': 'image/webp',
 };
+
+/* Cache durations in seconds */
+const CACHE = {
+  '.html': 0,
+  '.css':  604800,
+  '.js':   604800,
+  '.jpg':  2592000,
+  '.jpeg': 2592000,
+  '.png':  2592000,
+  '.gif':  2592000,
+  '.svg':  2592000,
+  '.webp': 2592000,
+  '.woff': 31536000,
+  '.woff2':31536000,
+  '.ico':  86400,
+};
+
+function getCacheHeader(ext) {
+  const maxAge = CACHE[ext];
+  if (!maxAge) return { 'Cache-Control': 'no-cache, no-store, must-revalidate' };
+  return { 'Cache-Control': `public, max-age=${maxAge}, immutable` };
+}
 
 const server = http.createServer((req, res) => {
   let urlPath = req.url.split('?')[0];
@@ -35,13 +58,23 @@ const server = http.createServer((req, res) => {
       const fallback = path.join(ROOT, 'index.html');
       fs.readFile(fallback, (e2, d2) => {
         if (e2) { res.writeHead(404); return res.end('Not found'); }
-        res.writeHead(200, { 'Content-Type': 'text/html' });
+        res.writeHead(200, {
+          'Content-Type': 'text/html',
+          'Cache-Control': 'no-cache, no-store, must-revalidate',
+        });
         res.end(d2);
       });
       return;
     }
-    const ext = path.extname(filePath);
-    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+
+    const ext = path.extname(filePath).toLowerCase();
+    res.writeHead(200, {
+      'Content-Type': MIME[ext] || 'application/octet-stream',
+      ...getCacheHeader(ext),
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'SAMEORIGIN',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+    });
     res.end(data);
   });
 });

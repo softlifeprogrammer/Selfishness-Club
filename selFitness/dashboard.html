@@ -32,10 +32,13 @@
         .progress-row strong { color: #ffd900; }
     </style>
     <link rel="stylesheet" href="mobile.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="icon" type="image/jpeg" href="images/logo.jpg">
+    <meta name="description" content="Your Selfitness Club dashboard — track your workouts, bookings, and fitness progress at a glance.">
 </head>
 <body>
 <nav>
-    <div class="logo"><img src="images/logo.jpg" alt="Selfitness Club Logo"></div>
+    <div class="logo"><img src="images/logo.jpg" alt="Selfitness Club Logo" loading="lazy"></div>
     <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="index.html#classes">Classes</a></li>
@@ -49,7 +52,7 @@
 <section class="inner-section">
     <div class="left-section">
         <div class="upload-box">
-            <img src="images/default-profile-image.jpg" alt="Profile Picture" id="profile-preview">
+            <img src="images/default-profile-image.jpg" alt="Profile Picture" id="profile-preview" loading="lazy">
             <input type="file" id="profile-picture" accept="image/*">
             <label for="profile-picture">Upload Image</label>
         </div>
@@ -98,7 +101,7 @@
 
 <footer>
     <div class="footer-left">
-        <img src="images/logo.jpg" alt="Selfitness Club Logo">
+        <img src="images/logo.jpg" alt="Selfitness Club Logo" loading="lazy">
         <p>Welcome to SelFitness Club. We have exciting new offers and services for you.</p>
     </div>
     <div class="footer-center">
@@ -189,5 +192,6 @@
     loadDashboard();
 </script>
     <script src="mobile.js"></script>
+    <script src="theme.js"></script>
 </body>
 </html>

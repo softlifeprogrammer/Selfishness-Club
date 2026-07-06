@@ -32,10 +32,13 @@
         .tip-box p { color: #ccc; font-size: 14px; line-height: 1.6; }
     </style>
     <link rel="stylesheet" href="mobile.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="icon" type="image/jpeg" href="images/logo.jpg">
+    <meta name="description" content="Explore meal plans and dietary guidance tailored for your fitness goals at Selfitness Club.">
 </head>
 <body>
 <nav>
-    <div class="logo"><img src="images/logo.jpg" alt="Selfitness Club Logo"></div>
+    <div class="logo"><img src="images/logo.jpg" alt="Selfitness Club Logo" loading="lazy"></div>
     <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="index.html#classes">Classes</a></li>
@@ -49,7 +52,7 @@
 <section class="inner-section">
     <div class="left-section">
         <div class="upload-box">
-            <img src="images/default-profile-image.jpg" alt="Profile Picture" id="profile-preview">
+            <img src="images/default-profile-image.jpg" alt="Profile Picture" id="profile-preview" loading="lazy">
             <input type="file" id="profile-picture" accept="image/*">
             <label for="profile-picture">Upload Image</label>
         </div>
@@ -227,7 +230,7 @@
 
 <footer>
     <div class="footer-left">
-        <img src="images/logo.jpg" alt="Selfitness Club Logo">
+        <img src="images/logo.jpg" alt="Selfitness Club Logo" loading="lazy">
         <p>Welcome to SelFitness Club.</p>
     </div>
     <div class="footer-center">
@@ -261,5 +264,6 @@
     });
 </script>
     <script src="mobile.js"></script>
+    <script src="theme.js"></script>
 </body>
 </html>

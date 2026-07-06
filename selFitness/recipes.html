@@ -42,10 +42,13 @@
         .filter-btn.active, .filter-btn:hover { background: #ffd900; color: #000; border-color: #ffd900; font-weight: bold; }
     </style>
     <link rel="stylesheet" href="mobile.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="icon" type="image/jpeg" href="images/logo.jpg">
+    <meta name="description" content="Healthy and delicious recipes curated by Selfitness Club nutritionists to fuel your workouts.">
 </head>
 <body>
 <nav>
-    <div class="logo"><img src="images/logo.jpg" alt="Selfitness Club Logo"></div>
+    <div class="logo"><img src="images/logo.jpg" alt="Selfitness Club Logo" loading="lazy"></div>
     <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="index.html#classes">Classes</a></li>
@@ -59,7 +62,7 @@
 <section class="inner-section">
     <div class="left-section">
         <div class="upload-box">
-            <img src="images/default-profile-image.jpg" alt="Profile Picture" id="profile-preview">
+            <img src="images/default-profile-image.jpg" alt="Profile Picture" id="profile-preview" loading="lazy">
             <input type="file" id="profile-picture" accept="image/*">
             <label for="profile-picture">Upload Image</label>
         </div>
@@ -291,7 +294,7 @@
 
 <footer>
     <div class="footer-left">
-        <img src="images/logo.jpg" alt="Selfitness Club Logo">
+        <img src="images/logo.jpg" alt="Selfitness Club Logo" loading="lazy">
         <p>Welcome to SelFitness Club.</p>
     </div>
     <div class="footer-center">
@@ -333,5 +336,6 @@
     });
 </script>
     <script src="mobile.js"></script>
+    <script src="theme.js"></script>
 </body>
 </html>
