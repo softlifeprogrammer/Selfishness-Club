@@ -20,11 +20,11 @@ const MIME = {
   '.webp': 'image/webp',
 };
 
-/* Cache durations in seconds */
+/* Cache durations in seconds — CSS/JS not cached so updates show immediately */
 const CACHE = {
   '.html': 0,
-  '.css':  604800,
-  '.js':   604800,
+  '.css':  0,
+  '.js':   0,
   '.jpg':  2592000,
   '.jpeg': 2592000,
   '.png':  2592000,
