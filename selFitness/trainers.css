@@ -1,0 +1,229 @@
+/* Resetting default browser styles */
+body, h1, h2, p, ul, li {
+    margin: 0;
+    padding: 0;
+}
+
+/* Global Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: rgba(0, 0, 0, 0.8); /* Black background */ 
+    color: #fff; /* White text color */
+}
+
+/* Navigation Bar Styles */
+nav {
+    position: relative;
+    background-color: black; /* Change background color to black */
+    color: #fff;
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    margin-right: auto; /* Push the logo to the left */
+}
+
+.logo img {
+    height: 100%; /* Set the height of the logo to match the height of the nav bar */
+}
+
+nav ul {
+    list-style-type: none;
+}
+
+nav ul li {
+    display: inline;
+    margin-right: 20px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+}
+/* Hover effect for navigation links */
+nav ul li a:hover {
+    color: #ffd900e0; /* Change text color on hover */
+    background-color: #333; /* Change background color on hover */
+    border-radius: 5px; /* Add rounded corners on hover */
+}
+/* Styles for Login/Signup link */
+.login-signup {
+    margin-left: auto; /* Pushes the login/signup link to the far right */
+}
+
+.login-signup a {
+    background-color: #ffd900e0; /* Custom background color */
+    color: #333;
+    text-decoration: none;
+    padding: 35px 50px; /* Adjust padding to increase size */
+    border-radius: 20px; /* Rounded edges */
+}
+/* Hover effect for Login/Signup link */
+.login-signup a:hover {
+    background-color: #ffd90082; /* Change background color on hover */
+    color: #fff; /* Change text color on hover */
+}
+
+.train-section {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    margin-top: 50px;
+}
+
+.left-section {
+    width: 25%;
+    background-color: black;
+    padding: 20px;
+    position: relative; /* Add relative positioning */
+    border-right: 15px solid rgba(255, 255, 255, 0.2); /* Adjust border width */
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1); /* White shadow */
+}
+
+.right-section {
+    width: 70%;
+    background-color: black;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1); /* White shadow */
+}
+.right-section .trainers-images {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.right-section .trainers {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.right-section .trainers img {
+    width: 315px; /* Set the width of the images */
+    height: 315px; /* Set the height of the images */
+    object-fit: cover; /* Maintain aspect ratio and cover the container */
+    border-radius: 10px; /* Add rounded corners */
+}
+
+.right-section .trainers p {
+    color: #fff; /* Text color */
+    margin-top: 5px; /* Adjust spacing */
+    font-weight: bold;
+}
+
+
+.upload-box {
+    text-align: center;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.upload-box img {
+    width: 110px;
+    height: 110px;
+    border-radius: 10%;
+    border: 2px solid #fff;
+}
+
+.upload-box input[type="file"] {
+    display: none;
+}
+
+.upload-box label {
+    background-color: #ffd900;
+    color: black;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.account-options {
+    list-style-type: none;
+    padding: 0;
+}
+
+.account-options li {
+    margin-bottom: 10px;
+}
+
+.account-options a {
+    display: block;
+    padding: 5px 10px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.account-options a:hover {
+    background-color: #ffd900;
+    border-radius: 5px;
+    color: #000;
+}
+
+.right-section h3 {
+    color: #ffd900;
+    margin-bottom: 20px;
+}
+
+/* Added rule for separating the sections */
+.left-section::after {
+    content: "";
+    display: block;
+    width: 1px;
+    background-color: rgba(255, 255, 255, 0.2);
+    height: calc(100% - 40px); /* Adjust height to match the height of the section */
+    position: absolute;
+    top: 20px; /* Adjust top position */
+    right: -10px; /* Adjust as needed */
+}
+
+/* Footer Styles */
+footer {
+    background-color: #000;
+    color: #fff;
+    padding: 50px 0;
+    text-align: center; /* Center align footer content */
+}
+
+.footer-left, .footer-center, .footer-right {
+    width: 30%; /* Adjust width of footer sections */
+    display: inline-block;
+    vertical-align: top;
+}
+
+.footer-left img {
+    width: 100px; /* Adjust width of the logo */
+}
+
+.footer-center ul {
+    list-style: none; /* Remove default list style */
+    padding: 0;
+}
+
+.footer-center ul li {
+    margin-bottom: 10px;
+}
+
+.footer-center ul li a {
+    color: #fff;
+    text-decoration: none;
+    position: relative; /* Set position to relative for pseudo-element */
+}
+
+.footer-center ul li a::before {
+    content: ''; /* Add content for pseudo-element */
+    position: absolute; /* Set position to absolute */
+    bottom: -3px; /* Adjust position of pseudo-element */
+    left: 0;
+    width: 100%; /* Set width to 100% */
+    height: 2px; /* Set height of underline */
+    background-color: transparent; /* Set initial background color */
+    transition: background-color 0.3s ease; /* Add transition for smooth effect */
+}
+
+.footer-center ul li a:hover::before {
+    background-color: #fff; /* Change background color on hover */
+}

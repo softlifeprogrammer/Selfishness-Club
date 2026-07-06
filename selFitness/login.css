@@ -1,0 +1,213 @@
+/* Resetting default browser styles */
+body, h1, h2, p, ul, li {
+    margin: 0;
+    padding: 0;
+}
+
+/* Global Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: rgba(0, 0, 0, 0.8); /* Black background */ 
+    color: #fff; /* White text color */
+}
+
+/* Navigation Bar Styles */
+nav {
+    position: relative;
+    background-color: black; /* Change background color to black */
+    color: #fff;
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    margin-right: auto; /* Push the logo to the left */
+}
+
+.logo img {
+    height: 100%; /* Set the height of the logo to match the height of the nav bar */
+}
+
+nav ul {
+    list-style-type: none;
+}
+
+nav ul li {
+    display: inline;
+    margin-right: 20px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+}
+/* Hover effect for navigation links */
+nav ul li a:hover {
+    color: #ffd900e0; /* Change text color on hover */
+    background-color: #333; /* Change background color on hover */
+    border-radius: 5px; /* Add rounded corners on hover */
+}
+/* Styles for Login/Signup link */
+.login-signup {
+    margin-left: auto; /* Pushes the login/signup link to the far right */
+}
+
+.login-signup a {
+    background-color: #ffd900e0; /* Custom background color */
+    color: #333;
+    text-decoration: none;
+    padding: 35px 50px; /* Adjust padding to increase size */
+    border-radius: 20px; /* Rounded edges */
+}
+/* Hover effect for Login/Signup link */
+.login-signup a:hover {
+    background-color: #ffd90082;; /* Change background color on hover */
+    color: #fff; /* Change text color on hover */
+}
+/* Styles for Login/Signup link */
+.login-signup {
+    margin-left: auto; /* Pushes the login/signup link to the far right */
+}
+
+.login-signup a {
+    background-color: #ffd900e0; /* Custom background color */
+    color: #333;
+    text-decoration: none;
+    padding: 35px 50px; /* Adjust padding to increase size */
+    border-radius: 20px; /* Rounded edges */
+}
+/* Hover effect for Login/Signup link */
+.login-signup a:hover {
+    background-color: #ffd90082;; /* Change background color on hover */
+    color: #fff; /* Change text color on hover */
+}
+
+/* Styles for Login/Signup link */
+.login-signup a {
+    background-color: #ffd900e0; /* Custom background color */
+    color: #333;
+    text-decoration: none;
+    padding: 15px 30px; /* Adjust padding */
+    border-radius: 20px; /* Rounded edges */
+    display: inline-block; /* Ensure the button is displayed as inline block */
+    transition: background-color 0.3s ease; /* Add transition for smooth effect */
+}
+/* Hover effect for Login/Signup link */
+.login-signup a:hover {
+    background-color: #ffd90082; /* Change background color on hover */
+    color: #fff; /* Change text color on hover */
+}
+
+.login-signup-section {
+    padding: 100px 0; /* Adjust padding */
+    text-align: center;
+}
+
+.login-container {
+    max-width: 400px;
+    margin: 0 auto;
+    background-color: #111; /* Darker black background */
+    border-radius: 10px;
+    padding: 40px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1); /* White shadow */
+}
+
+.login-container h2 {
+    margin-bottom: 20px;
+}
+
+.login-form .form-group {
+    margin-bottom: 20px;
+}
+
+.login-form label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #333; /* Dark grey background */
+    color: #fff; /* White text color */
+    margin-top: 5px;
+}
+
+.btn-login {
+    background-color: #ffd900; /* Yellow background */
+    color: #000; /* Black text color */
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-login:hover {
+    background-color: #ffd90082; /* Darker yellow background */
+}
+
+.forgot-password {
+    color: #ffd900; /* Yellow text color */
+    text-decoration: none;
+    margin-left: 10px;
+}
+
+.create-account {
+    margin-top: 20px;
+}
+
+.create-account a {
+    color: #ffd900; /* Yellow text color */
+    text-decoration: none;
+}
+/* Footer Styles */
+footer {
+    background-color: #000;
+    color: #fff;
+    padding: 50px 0;
+    text-align: center; /* Center align footer content */
+}
+
+.footer-left, .footer-center, .footer-right {
+    width: 30%; /* Adjust width of footer sections */
+    display: inline-block;
+    vertical-align: top;
+}
+
+.footer-left img {
+    width: 100px; /* Adjust width of the logo */
+}
+
+.footer-center ul {
+    list-style: none; /* Remove default list style */
+    padding: 0;
+}
+
+.footer-center ul li {
+    margin-bottom: 10px;
+}
+
+.footer-center ul li a {
+    color: #fff;
+    text-decoration: none;
+    position: relative; /* Set position to relative for pseudo-element */
+}
+
+.footer-center ul li a::before {
+    content: ''; /* Add content for pseudo-element */
+    position: absolute; /* Set position to absolute */
+    bottom: -3px; /* Adjust position of pseudo-element */
+    left: 0;
+    width: 100%; /* Set width to 100% */
+    height: 2px; /* Set height of underline */
+    background-color: transparent; /* Set initial background color */
+    transition: background-color 0.3s ease; /* Add transition for smooth effect */
+}
+
+.footer-center ul li a:hover::before {
+    background-color: #fff; /* Change background color on hover */
+}

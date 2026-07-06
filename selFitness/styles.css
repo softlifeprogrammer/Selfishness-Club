@@ -1,0 +1,477 @@
+/* Resetting default browser styles */
+body, h1, h2, p, ul, li {
+    margin: 0;
+    padding: 0;
+}
+
+/* Global Styles */
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Navigation Bar Styles */
+nav {
+    position: relative;
+    background-color: black; /* Change background color to black */
+    color: #fff;
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    margin-right: auto; /* Push the logo to the left */
+}
+
+.logo img {
+    height: 100%; /* Set the height of the logo to match the height of the nav bar */
+}
+
+nav ul {
+    list-style-type: none;
+}
+
+nav ul li {
+    display: inline;
+    margin-right: 20px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+}
+/* Hover effect for navigation links */
+nav ul li a:hover {
+    color: #ffd900e0; /* Change text color on hover */
+    background-color: #333; /* Change background color on hover */
+    border-radius: 5px; /* Add rounded corners on hover */
+}
+/* Styles for Login/Signup link */
+.login-signup {
+    margin-left: auto; /* Pushes the login/signup link to the far right */
+}
+
+.login-signup a {
+    background-color: #ffd900e0; /* Custom background color */
+    color: #333;
+    text-decoration: none;
+    padding: 35px 50px; /* Adjust padding to increase size */
+    border-radius: 20px; /* Rounded edges */
+}
+/* Hover effect for Login/Signup link */
+.login-signup a:hover {
+    background-color: #ffd90082;; /* Change background color on hover */
+    color: #fff; /* Change text color on hover */
+}
+
+
+
+/* Hero section styles */
+.hero {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 2px); /* Adjust the height of the hero section, subtracting the height of the navigation bar */
+    overflow: hidden; /* Ensure the image doesn't overflow its container */
+    background-size: cover; /* Cover the entire container with the background image */
+    background-position: center bottom; /* Position the background image at the center horizontally and at the bottom vertically */
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+
+.hero img {
+    width: 100%;
+    height:auto;
+    display: blocks;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Dark overlay */
+.hero:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Adjust the opacity to darken or lighten the image */
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+    z-index: 1; /* Ensure the content is positioned above the background image */
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 30px 50px;
+    background-color: #ffd900;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+
+.hero-content .btn {
+    color: #333; /* Set default text color */
+    background-color: #ffd900; /* Set default background color */
+}
+
+.hero-content .btn:hover {
+    color: #fff; /* Change text color on hover */
+    background-color: #ffd90082; /* Change background color on hover */
+}
+
+
+/* About Us Section Styles */
+.about-us {
+    padding: 80px 0;
+    text-align: center;
+    background-color: #FFFAF0;
+}
+
+.section-heading h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-content h3 {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.about-highlight {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ff6600; /* Highlight color */
+}
+
+.about-description,
+.feature-content p {
+    font-size: 1.2rem;
+    color: #666; /* Grey color */
+    margin-bottom: 30px;
+    margin-top: 30px;
+}
+
+.features {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+.feature {
+    width: calc(33.33% - 20px); /* Adjust width for responsiveness */
+}
+
+.feature img {
+    width: 100%;
+    border-radius: 10px;
+}
+.feature img:hover {
+    transform: scale(1.3); /* Increase size of image on hover */
+}
+
+.feature-content {
+    padding: 20px;
+    text-align: left;
+    border-radius: 10px;
+    background-color: #f9f9f9; /* Light grey background */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+.feature-content:hover {
+    background-color: #e0e0e0; /* Change background color on hover */
+    transform: scale(1.2); /* Move content up slightly on hover */
+}
+
+.feature-content h4 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 20px 50px;
+    background-color: #ffd900; /* Yellow color */
+    color: #333;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    margin-top: 50px;
+}
+
+.btn:hover {
+    background-color: #ffd90082; /* Darker yellow color */
+}
+/* Services Section Styles */
+.services {
+    padding: 80px 0;
+    text-align: center;
+    background-color: #f5f5f5;
+}
+
+.services-heading {
+    font-size: 2.5rem; /* Increase the font size for the "Training Programs" heading */
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.services-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.service {
+    width: calc(33.33% - 40px); /* Adjust width for responsiveness and spacing */
+    margin: 20px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    text-align: left;
+    background-color: #fff;
+}
+
+.service:hover {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    /*transform: translateY(-5px);*/
+    transform: scale(1.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.service h4 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.service p {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* Membership Section Styles */
+.membership-pricing {
+    padding: 80px 0;
+    background-color: #e0e0e0; /* Light gray background */
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h2 {
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.pricing {
+    font-size: 4rem; /* Make the pricing heading bigger */
+    color: #090909; /* Yellow color */
+}
+
+/* Membership Pricing Styles */
+.membership-pricing {
+    padding: 80px 0;
+}
+
+.pricing-table {
+    margin-top: 50px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+}
+
+thead th {
+    color: #fff;
+}
+
+tbody td {
+    border-top: 1px solid #ccc;
+}
+
+.yellow {
+    background-color: #ffd900; /* Yellow background */
+}
+
+.black {
+    background-color: #000; /* Black background */
+}
+.membership h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+/* Featured Classes Section Styles */
+.classes {
+    background-color: #f5f5f5;
+    padding: 50px 0;
+    text-align: center;
+}
+.classes h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+.pricing-table tbody tr:hover {
+    background-color: #ffd900; /* Change background color on hover */
+    color: #333; /* Change text color on hover */
+    transform: scale(1.1);
+}
+/* Contact Section Styles */
+.contact {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.contact-heading h2 {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333; /* Set color to grey */
+}
+
+.contact-message {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #666; /* Set color to grey */
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group .form-label {
+    display: block;
+    margin-bottom: 5px;
+    color: #666; /* Set color to grey */
+    text-align: left; /* Align label to the left */
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.form-group textarea {
+    height: 150px; /* Adjust height of textarea */
+}
+
+.btn {
+    padding: 15px 30px; /* Increase padding */
+    background-color: #ffd900;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #ffd90082;
+}
+
+
+/* Footer Styles */
+footer {
+    background-color: #000;
+    color: #fff;
+    padding: 50px 0;
+    text-align: center; /* Center align footer content */
+}
+
+.footer-left, .footer-center, .footer-right {
+    width: 30%; /* Adjust width of footer sections */
+    display: inline-block;
+    vertical-align: top;
+}
+
+.footer-left img {
+    width: 100px; /* Adjust width of the logo */
+}
+
+.footer-center ul {
+    list-style: none; /* Remove default list style */
+    padding: 0;
+}
+
+.footer-center ul li {
+    margin-bottom: 10px;
+}
+
+.footer-center ul li a {
+    color: #fff;
+    text-decoration: none;
+    position: relative; /* Set position to relative for pseudo-element */
+}
+
+.footer-center ul li a::before {
+    content: ''; /* Add content for pseudo-element */
+    position: absolute; /* Set position to absolute */
+    bottom: -3px; /* Adjust position of pseudo-element */
+    left: 0;
+    width: 100%; /* Set width to 100% */
+    height: 2px; /* Set height of underline */
+    background-color: transparent; /* Set initial background color */
+    transition: background-color 0.3s ease; /* Add transition for smooth effect */
+}
+
+.footer-center ul li a:hover::before {
+    background-color: #fff; /* Change background color on hover */
+}
+
+
+

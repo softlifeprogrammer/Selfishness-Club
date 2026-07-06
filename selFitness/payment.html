@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Page</title>
+    <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <img src="images/logo.jpg" alt="Selfitness Club Logo">
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#classes">Classes</a></li>
+            <li><a href="index.html#membership">Membership</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="login-signup">
+            <a href="login.html">Login/Signup</a>
+        </div>
+    </nav>
+
+    <section class="payment-section">
+        <div class="left-section">
+            <div class="upload-box">
+                <img src="images/default-profile-image.jpg" alt="Profile Picture">
+                <input type="file" id="profile-picture" name="profile-picture" accept="image/*">
+                <label for="profile-picture">Upload Image</label>
+            </div>
+            <ul class="account-options">
+                <li><a href="account.html">Account settings</a></li>
+                <li><a href="trainers.html">Trainers</a></li>
+                <li><a href="payment.html">Payment</a></li>
+                <li><a href="#">My reports</a></li>
+                <li><a href="#">Detox Plans</a></li>
+                <li><a href="#">Diet Plans</a></li>
+                <li><a href="#">Recipes</a></li>
+                <li><a href="trainathome.html">Train at home</a></li>
+                <li><a href="#">Sign out</a></li>
+            </ul>
+        </div>
+        <div class="right-section">
+            <h3>PAYMENT</h3>
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label for="membership-package">Membership Package</label>
+                    <select id="membership-package" class="membership-select" required>
+                        <option value="" data-amount="">-- Select a package --</option>
+                        <option value="regular-walkin" data-amount="40">Regular - Walk-in (₵40.00)</option>
+                        <option value="student-walkin" data-amount="30">Student - Walk-in (₵30.00)</option>
+                        <option value="regular-week" data-amount="130">Regular - 1 Week (₵130.00)</option>
+                        <option value="student-week" data-amount="100">Student - 1 Week (₵100.00)</option>
+                        <option value="regular-two-weeks" data-amount="200">Regular - 2 Weeks (₵200.00)</option>
+                        <option value="student-two-weeks" data-amount="150">Student - 2 Weeks (₵150.00)</option>
+                        <option value="regular-month" data-amount="400">Regular - 1 Month (₵400.00)</option>
+                        <option value="student-month" data-amount="300">Student - 1 Month (₵300.00)</option>
+                        <option value="regular-three-months" data-amount="900">Regular - 3 Months (₵900.00)</option>
+                        <option value="student-three-months" data-amount="700">Student - 3 Months (₵700.00)</option>
+                        <option value="regular-six-months" data-amount="1600">Regular - 6 Months (₵1600.00)</option>
+                        <option value="student-six-months" data-amount="1300">Student - 6 Months (₵1300.00)</option>
+                        <option value="regular-year" data-amount="2500">Regular - 1 Year (₵2500.00)</option>
+                        <option value="student-year" data-amount="2000">Student - 1 Year (₵2000.00)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="email-address">Email Address</label>
+                    <input type="email" id="email-address" required />
+                </div>
+                <div class="form-group">
+                    <label for="amount">Amount (₵)</label>
+                    <input type="number" id="amount" required readonly placeholder="Auto-filled from package" />
+                </div>
+                <div class="form-group">
+                    <label for="first-name">First Name</label>
+                    <input type="text" id="first-name" />
+                </div>
+                <div class="form-group">
+                    <label for="last-name">Last Name</label>
+                    <input type="text" id="last-name" />
+                </div>
+                <div class="form-submit">
+                    <button type="submit">Pay</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-left">
+            <img src="images/logo.jpg" alt="Selfitness Club Logo">
+            <p>Welcome to SelFitness Club. We have exciting new offers and services for you with the latest workout equipment and the best trainers in the industry.</p>
+        </div>
+        <div class="footer-center">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html#about" style="color: #fff; text-decoration: none;">About Us</a></li>
+                <li><a href="index.html#membership" style="color: #fff; text-decoration: none;">Membership</a></li>
+                <li><a href="index.html#classes" style="color: #fff; text-decoration: none;">Classes</a></li>
+            </ul>
+        </div>
+        <div class="footer-right">
+            <h3>Contact Info</h3>
+            <p>Visit our office or connect with us via Phone and Email.</p>
+            <p>64 New Rd, Madina</p>
+            <p>+233501413493</p>
+        </div>
+        <p class="footer-bottom">2024 Selfitness Club. All rights reserved.</p>
+    </footer>
+
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script src="payment.js"></script>
+
+</body>
+</html>
